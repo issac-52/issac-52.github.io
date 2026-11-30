@@ -3,7 +3,7 @@ import { getWorks } from '@/entities/work/model/data';
 import { personalInfo } from '@/entities/person/model/personalInfo';
 import { useDetailModalStore } from '@/features/node-detail/model/useDetailModalStore';
 import { siteConfig } from '@/shared/config/site';
-import { getExperiences, getProjects } from '@/shared/config/localizedContent';
+import { getExperiences, getProjects, localizeTag } from '@/shared/config/localizedContent';
 import { useLanguageStore, type Language } from '@/shared/model/useLanguageStore';
 import './editorial.css';
 
@@ -32,7 +32,7 @@ export function ModernPage() {
   const pick = (ko: string, en: string, ja: string) => t({ ko, en, ja });
   const works = getWorks(language);
   const projectList = getProjects(language);
-  const intro = pick('변화하는 시대에서 개발자의 강점은 이제 설계 능력과 커뮤니케이션 능력이라고 생각합니다.', 'In a changing era, I believe a developer’s strengths now lie in design and communication.', '変化する時代において、開発者の強みはこれから設計力とコミュニケーション力だと考えています。');
+  const intro = pick('변화하는 시대에서 개발자의 강점은 이제 설계 능력과 커뮤니케이션 능력이라고 생각합니다.', 'In a changing era, I believe a developer’s strengths now lie in design and communication.', '変化の激しい時代において、これからの開発者の強みは設計力とコミュニケーション力にあると考えています。');
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -102,8 +102,8 @@ export function ModernPage() {
         </section>
 
         <section id="toolkit" className="hp-section" aria-labelledby="toolkit-h">
-          <h2 id="toolkit-h">{pick('기술', 'Toolkit', '技術')}</h2>
-          <dl className="hp-skills">{Object.entries(personalInfo.skills).map(([group, skills]) => <div key={group}><dt>{skillLabels[group] ? t(skillLabels[group]) : group}</dt><dd>{skills.join(', ')}</dd></div>)}</dl>
+          <h2 id="toolkit-h">{pick('기술', 'Toolkit', 'スキル')}</h2>
+          <dl className="hp-skills">{Object.entries(personalInfo.skills).map(([group, skills]) => <div key={group}><dt>{skillLabels[group] ? t(skillLabels[group]) : group}</dt><dd>{skills.map(skill => localizeTag(skill, language)).join(', ')}</dd></div>)}</dl>
           <h3 className="hp-minor">{pick('학력', 'Education', '学歴')}</h3>
           <ul className="hp-edu">{education.map(item => <li key={item.school.ko}><span>{t(item.school)}</span><span>{item.period ? item.period + ' ' : ''}{t(item.detail)}</span></li>)}</ul>
         </section>

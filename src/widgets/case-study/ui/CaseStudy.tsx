@@ -117,7 +117,7 @@ export function Metrics({ items }: { items: { value: string; label: L }[] }) {
 
 const choiceUi = {
   over: { ko: '대안', en: 'Instead of', ja: '代替案' },
-  cost: { ko: '감수한 점', en: 'Trade-off', ja: '引き受けた点' },
+  cost: { ko: '감수한 점', en: 'Trade-off', ja: 'トレードオフ' },
 };
 
 /** Technology choices: what was picked, over what, why, and what it costs. */

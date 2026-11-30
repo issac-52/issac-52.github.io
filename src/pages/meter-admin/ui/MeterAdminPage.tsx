@@ -65,7 +65,7 @@ export function MeterAdminPage() {
         {
           choice: { ko: 'NAVER 지도', en: 'NAVER Maps', ja: 'NAVER地図' },
           over: { ko: 'Google 지도', en: 'Google Maps', ja: 'Google マップ' },
-          why: { ko: '집 주소로 계량기 위치를 찾아야 해서 국내 주소 검색이 정확한 지도가 필요했습니다. 개발 당시 국내에서는 Google 지도를 이 용도로 쓰기 어려웠고, 함께 일하는 사람들도 모두 NAVER 지도로 길을 찾고 있어 가장 익숙했습니다.', en: 'Meters are found from home addresses, so accurate Korean address search mattered. At the time Google Maps was hard to use for this in Korea, and everyone on the team already navigated with NAVER Maps.', ja: '自宅の住所からメーターの位置を探すため、国内の住所検索が正確な地図が必要でした。開発当時、韓国ではこの用途でGoogleマップを使うのは難しく、一緒に働く人たちも皆NAVER地図で道を調べていたため最も慣れていました。' },
+          why: { ko: '집 주소로 계량기 위치를 찾아야 해서 국내 주소 검색이 정확한 지도가 필요했습니다. 개발 당시 국내에서는 Google 지도를 이 용도로 쓰기 어려웠고, 함께 일하는 사람들도 모두 NAVER 지도로 길을 찾고 있어 가장 익숙했습니다.', en: 'Meters are found from home addresses, so accurate Korean address search mattered. At the time Google Maps was hard to use for this in Korea, and everyone on the team already navigated with NAVER Maps.', ja: '各戸の住所からメーターの位置を探すため、韓国の住所検索が正確な地図が必要でした。開発当時、韓国ではこの用途でGoogleマップを使うのは難しく、一緒に働く人たちも皆NAVER地図で道を調べていたため最も慣れていました。' },
         },
       ]}/>
     </Section>

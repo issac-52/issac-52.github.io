@@ -19,16 +19,16 @@ const englishExperience: Record<string, Pick<Experience, 'name' | 'period' | 'ro
 };
 const japaneseExperience: Record<string, Pick<Experience, 'name' | 'period' | 'role' | 'desc'>> = {
   'exp-0': {
-    name: 'MG信用情報 · 業務システム刷新TF',
+    name: 'MG信用情報 · NCS業務システム移行プロジェクト',
     period: '2026年7月 – 現在',
-    role: 'Java API・Vue業務画面開発',
-    desc: 'PowerBuilderベースの相談員システム3つをJava / VueのWebアプリケーションへ移行するプロジェクトに参画し、1つの移行を終え、1つを移行中です。既存ソースコードと業務フローを分析し、担当APIと画面の開発を行っています。\n\nMySQL 5.7のEXPLAINで並列実行される3本の類似SQLに共通するボトルネックを調査しました。既存複合インデックスの活用と追加インデックスを検討し、単一クエリの実行時間を約55秒から再測定値約0.041秒へ改善しました。3本の合計応答時間とは異なります。\n\nMySQLとSybaseを併用する環境で、トランザクションのロールバック・伝播とSybaseのトランザクションモードを検証するテストを書き、閉域網の中でAIコーディングツールがテストまで自ら実行できる開発環境を構築しました。',
+    role: 'Java API・Vue業務画面の開発',
+    desc: 'PowerBuilderベースの相談員向け業務システム3つをJava / VueのWebアプリケーションへ移行するプロジェクトに参画し、1つの移行を終え、もう1つを移行中です。既存のソースコードと画面の処理順序を分析し、PMや業務部門の要件を担当機能のAPIと画面に反映しています。\n\nMySQL 5.7の実行計画で大規模テーブルのフルスキャンを確認し、インデックスと検索条件を調整しました。単一のSELECTを再計測したところ、実行時間は55秒から0.041秒に短縮されました。\n\nMySQLとSybaseを併用する環境で、トランザクションのロールバック・伝播とSybaseのトランザクションモードを検証するテストを作成しました。また、閉域網の中でAIコーディングツールがテストまで自ら実行できる開発環境を構築しました。',
   },
   'exp-1': {
     name: 'Connectwave · Danawa事業部 バックオフィス開発チーム',
     period: '2022年8月 – 2026年3月',
-    role: 'バックオフィス開発・統合管理プラットフォームTF',
-    desc: 'Java/SpringとPHPで、カタログや商品を管理する中核ビジネスロジックの保守を担当しました。全商品約10億件、1日3万〜10万件の商品リンクを処理する環境です。運用要望に合わせて管理API、DBテーブル、PHP/Cronバッチを開発・改善しました。\n\n2025年1月〜2026年1月は4人のTFで、Next.jsベースのエヌリ・ダナワ統合管理プラットフォームのフロントエンド構成、会員・権限・カテゴリ画面、共通コンポーネントを開発しました。GitLab CI/CD・Harbor・ArgoCDのデプロイ連携とBlue-Greenデプロイ構成にも携わりました。',
+    role: 'バックオフィス開発・統合管理プラットフォーム開発',
+    desc: '韓国の価格比較サービス「Danawa」のバックオフィスで、カタログや商品を管理する中核ビジネスロジックの保守をJava/SpringとPHPで担当しました。全商品約10億件、1日3万〜10万件の商品リンクを処理する環境です。運用部門の要望に合わせて、管理API、DBテーブル、PHP・Cronバッチを開発・改善しました。\n\n2025年1月〜2026年1月は4名のチームで、Next.jsベースのEnuri・Danawa統合管理プラットフォームのフロントエンド構成、会員・権限・カテゴリ画面、共通コンポーネントを開発しました。GitLab CI/CD・Harbor・ArgoCDのデプロイ連携とBlue-Greenデプロイの構成にも携わりました。',
   },
 };
 export const getExperiences = (language: Language) => language === 'ja'
@@ -62,7 +62,7 @@ const japaneseProjects = {
   },
   'field-work': {
     name: '水道現場業務管理システム', period: '本番運用中・利用者約30名', role: '個人開発・受託',
-    desc: '約2万件の需要家を対象に、Excel登録、地図・位置情報、検針、写真、精算、HWPX出力をつなぐ現場業務システムです。本番運用中で、約30名が日々の業務で利用しています。Codexと開発し、一覧1ページのSQL実行回数を62回から4回に減らしました。',
+    desc: '約2万件の需要家を対象に、Excel登録、地図・位置情報、検針、写真、精算、HWPX出力をつなぐ現場業務システムです。本番運用中で、約30名が日々の業務で利用しています。Codexを使って開発し、一覧1ページあたりのSQL実行回数を62回から4回に減らしました。',
   },
   'weekly-blog': {
     name: 'Browinfo · 週刊マガジン', period: '公開運用中・browinfo.com', role: '個人開発',
@@ -72,3 +72,8 @@ const japaneseProjects = {
 export const getProjects = (language: Language) => language === 'ja'
   ? projects.map(item => ({ ...item, ...japaneseProjects[item.id as keyof typeof japaneseProjects] })) : language === 'en'
   ? projects.map(item => ({ ...item, ...englishProjects[item.id as keyof typeof englishProjects] })) : projects;
+
+/** Skill and tag labels that carry Korean wording in the source data. */
+export const localizeTag = (tag: string, language: Language) => language === 'ko'
+  ? tag
+  : tag.replace('Oracle 쿼리 기반', language === 'ja' ? 'Oracle系SQL' : 'Oracle-style SQL');
