@@ -12,7 +12,7 @@ interface Work {
 }
 const companies = {
   'exp-0': { ko: 'MG신용정보', en: 'MG Credit Information', ja: 'MG信用情報' },
-  'exp-1': { ko: '다나와사업부', en: 'Danawa Division', ja: 'ダナワ事業部' },
+  'exp-1': { ko: '다나와사업부', en: 'Danawa Division', ja: 'Danawa事業部' },
 };
 const works: Work[] = [
   {
@@ -149,28 +149,133 @@ const works: Work[] = [
     tags: ['Storybook', 'GitLab CI/CD', 'Docker', 'Nginx', 'Kubernetes PVC'],
   },
 ];
-const japaneseWork: Record<string, { title: string; context: string }> = {
-  'mg-modernization': { title: 'PowerBuilder業務画面のJava・Vue移行', context: '相談員システム3つをPowerBuilderからJava・Vueへ移行するTFです。照会・入力のルールがPowerBuilderのイベントとDataWindowに分散しており、PowerBuilder側には開発サーバーがないため、既存の動作をソースから正確に把握してから移す必要がありました。' },
-  'mg-transactions': { title: 'SpringトランザクションとSybaseのトランザクションモードの検証テスト', context: 'MySQLとSybaseを併用する環境で、移行したコントローラー・サービスがロールバックやデータの後片付けまで意図どおりに動くかをテストで確認する必要がありました。' },
-  'mg-ai-env': { title: '閉域網でのAIコーディングツールと開発環境の構築', context: '会社の開発網は外部インターネットから遮断された閉域網のため、外部のAIサービスや通常のパッケージインストールをそのまま使えませんでした。' },
-  'mg-query': { title: 'レガシーSQLのフルスキャン改善', context: '類似する照会SQLが3本並列で実行され、そのうち1本のSELECTは単独実行で約55秒かかっていました。' },
-  'consistency': { title: '商品データの整合性回復', context: '約6台のAPIノードとバッチが商品のリンク・リンク解除を処理する環境（全商品約10億件、1日のリンク3万〜10万件）で、ElasticsearchとAltibase間の部分的な書き込み失敗や重複が繰り返され、関連するエラーログが1日100件前後発生していました。' },
-  'catalog': { title: '認証・保証情報と変更履歴の管理', context: '商品の連携状態によって認証・保証情報の保存先と取得方法が異なり、未連携商品にも対応する必要がありました。' },
-  'automation': { title: '取引先Excel照合業務の自動化', context: '取引先Excelの照合依頼が毎週あり、約6種類の結果ファイルを作るために開発者がスクリプトを週5〜6回手動で実行していました。1回あたり30分〜1時間かかっていました。' },
-  'platform': { title: 'エヌリ・ダナワ統合管理プラットフォーム', context: '2025年1月〜2026年1月、別々に運用されていた2つのサービスの管理機能を統合する新プラットフォームを4人のTFで開発しました。既存JSP画面の動作を分析して移行しました。' },
-  'blue-green': { title: 'New OfficeフロントエンドのBlue-Greenデプロイ', context: 'New Officeのフロントエンド（Next.js・React）はDockerコンテナを再起動する方式でデプロイしており、デプロイのたびに画面が5〜10秒止まっていました。' },
-  'delivery': { title: 'GitLab・Harbor・ArgoCDによるデプロイ連携', context: '社内で提供されていたKubernetes・Harbor・ArgoCD基盤に、新しいアプリケーションのビルドとデプロイの流れをつなぐ必要がありました。' },
-  'storybook': { title: 'Storybook共有環境と静的ファイル配信の改善', context: 'チームと企画担当者が共通UIを確認できる社内Storybook環境と、ビルド成果物の管理が必要でした。' },
+const japaneseWork: Record<string, { title: string; context: string; actions: string[]; result: string }> = {
+  'mg-modernization': {
+    title: 'PowerBuilder業務画面のJava・Vue移行',
+    context: '相談員向け業務システム3つをPowerBuilderからJava・Vueへ移行するプロジェクトです。照会・入力のルールがPowerBuilderのイベントとDataWindowに分散しており、PowerBuilder側には開発サーバーがないため、既存の動作をソースコードから正確に把握したうえで移行する必要がありました。',
+    actions: [
+      '既存画面の処理順序とSQLを分析し、Java APIとVue画面に反映しました。',
+      '担当APIのリクエスト・レスポンスをSwaggerで文書化しました。',
+      '相談員管理画面の移行中に、既存のパスワード変更処理とログインとで適用されるルールが異なることに気づき、PMに現行の基準を確認したうえで新しい画面に反映しました。',
+      '移行した画面は、テストサーバーで実際の業務フローを最初から最後まで実行し、既存の動作と一致することを検証しました。',
+    ],
+    result: '相談員向け業務システム1つの移行を終え、もう1つを移行中です。開発全般に携わり、10画面以上・20 API以上を担当しました。',
+  },
+  'mg-query': {
+    title: 'レガシーSQLのフルスキャン改善',
+    context: '類似する検索SQLが3本並列で実行されており、そのうち1本のSELECTは単独実行で55秒かかっていました。',
+    actions: [
+      'MySQL 5.7の実行計画でフルスキャンを確認し、既存の複合インデックスの先頭列に対する条件を追加しました。',
+      '別のテーブルには、日付の範囲検索用のインデックスを追加しました。',
+    ],
+    result: '同じSELECTを単独で再実行し、0.041秒を計測しました。',
+  },
+  'mg-transactions': {
+    title: 'SpringトランザクションとSybaseのトランザクションモードの検証テスト',
+    context: 'MySQLとSybaseを併用する環境で、移行したコントローラー・サービスがロールバックやデータの後片付けまで意図どおりに動くかをテストで確認する必要がありました。',
+    actions: [
+      'コントローラー層とサービス層のテストを書き、@Transactionalによるロールバックが実際に行われることを検証しました。',
+      'テストデータの後片付けはREQUIRES_NEWで別トランザクションとして実行し、本体のトランザクションのロールバックと混ざらないようにしました。',
+      'Sybaseのchained・unchainedトランザクションモードがSpringのトランザクションと衝突する箇所を確認し、テストに反映しました。',
+      '同じメソッドが複数の箇所から呼ばれる場合は、Mockitoのverifyで呼び出し箇所を区別して検証しました。',
+    ],
+    result: 'ロールバック・伝播・トランザクションモードが意図どおりに動くことを、コードを変更するたびにテストで確認できるようにしました。',
+  },
+  'mg-ai-env': {
+    title: '閉域網でのAIコーディングツールと開発環境の構築',
+    context: '会社の開発ネットワークは外部インターネットから遮断された閉域網のため、外部のAIサービスや通常のパッケージインストールをそのまま使えませんでした。',
+    actions: [
+      'Qwen Code CLIに、QWEN.mdでプロジェクトのルールと前提知識を読み込ませました。',
+      '繰り返し作業のためのカスタムスラッシュコマンドを4つ作成しました。',
+      'Gradleのテストを実行するローカルMCPサーバーを作り、AIがテストを自分で実行して結果を確認できるようにしました。',
+      '閉域網で使えるオフラインのReact・shadcn/ui開発環境を構築しました。',
+    ],
+    result: '外部に接続しなくても、AIツールがプロジェクトのルールを読み、コードを修正してテストで確認するという流れを作りました。',
+  },
+  'consistency': {
+    title: '商品リンクデータの整合性回復',
+    context: '約6台のAPIノードとバッチが商品のリンク・リンク解除を処理する環境（全商品約10億件、1日のリンク3万〜10万件）で、ElasticsearchとAltibaseの間で登録・削除の部分的な失敗や重複データが繰り返し発生し、関連するエラーログが1日100件前後出ていました。',
+    actions: [
+      '本番のエラーログと呼び出しの流れを分析し、2つのデータストアへの保存・削除の順序を調整しました。',
+      '既存のRabbitMQ Consumerに、失敗した商品を再取得する補償・リカバリ処理を追加しました。',
+      '重複データはupdate_d（更新日時）を比較し、最新のデータを残して古いデータを整理するように分岐させました。',
+    ],
+    result: '1日100件前後発生していたリンク・リンク解除の整合性エラーログがなくなりました。',
+  },
+  'catalog': {
+    title: '認証・保証情報と変更履歴の管理',
+    context: '商品のリンク状態によって認証・保証情報の保存先と取得方法が異なり、未リンクの商品まで管理範囲を広げる必要がありました。',
+    actions: [
+      'カタログ関連データのテーブルと、カタログ削除時の従属データの処理を実装しました。',
+      '変更履歴ログを追加し、未リンク商品を管理するためのElasticsearchフィールドを拡張しました。',
+      'リンク・未リンクの状態が切り替わる際に、ElasticsearchとAltibaseの間でデータを変換・反映する連携ロジックを開発しました。',
+    ],
+    result: 'リンク状態によって保存先が変わる認証・保証情報の管理範囲を、未リンク商品まで広げました。',
+  },
+  'automation': {
+    title: '出店事業者Excel照合業務の自動化',
+    context: '出店事業者のExcelを照合する依頼が毎週あり、約6種類の結果ファイルを作るために開発者がスクリプトを週5〜6回手動で実行していました。1回あたり30分〜1時間かかっていました。',
+    actions: [
+      '事業者ごとの元ファイルをOfficeサーバーに保存する、管理者向けアップロード機能を実装しました。',
+      '金曜日に処理するという業務の基準に合わせて、Cron・PHPの定期バッチと、事業者ごとのDB照合・加工ロジックを開発しました。',
+      'CSV/XLSの結果ファイルを生成し、管理者が自分でダウンロードできる流れを作りました。',
+    ],
+    result: '管理者が元ファイルをアップロードして結果を自分でダウンロードできるようになり、開発者が週5〜6回（1回30分〜1時間）行っていた手作業がなくなりました。',
+  },
+  'platform': {
+    title: 'Enuri・Danawa統合管理プラットフォーム',
+    context: '2025年1月〜2026年1月、別々に運用されていた2つのサービスのバックオフィス機能を統合する新しい管理プラットフォームを、4名のチームで開発しました。既存のJSP画面の動作を分析し、新しい画面へ移行しました。',
+    actions: [
+      'Next.js・モノレポ・FSD（Feature-Sliced Design）をベースに、ディレクトリと機能モジュールの構成を整えました。',
+      '会員・権限のUIと、ユーザーロール・メニュー権限の取得をGraphQL・Apollo Clientと連携させました。',
+      '階層型カテゴリの選択と適用前プレビューを実装し、検索・ツリー・テーブルなど10種類以上の共通コンポーネントを切り出しました。',
+    ],
+    result: '段階的な移行に向けた新しいUI基盤と、共通の管理機能を整えました。担当範囲はフロントエンドの構成・機能開発と、既存の権限APIとの連携です。',
+  },
+  'blue-green': {
+    title: 'New OfficeフロントエンドのBlue-Greenデプロイ',
+    context: 'New Officeのフロントエンド（Next.js・React）はDockerコンテナを再起動する方式でデプロイしており、デプロイのたびに画面が5〜10秒止まっていました。',
+    actions: [
+      'Docker ComposeでBlue・Green環境を構成し、稼働中のバージョンと新しいバージョンを別々のコンテナで動かせるようにしました。',
+      '新バージョンのコンテナをデプロイするシェルスクリプトを自分で作成しました。',
+      'Nginxのリバースプロキシ設定を変更し、Blue・Green環境間のトラフィック切り替えを実装しました。',
+    ],
+    result: '新バージョンのコンテナが起動してからトラフィックを切り替える方式に変え、デプロイのたびに発生していた5〜10秒の停止なしに、サービスを維持したままデプロイできるようにしました。バージョンは日付タグとリリースで管理し、数回のロールバックも問題なく行えました。',
+  },
+  'delivery': {
+    title: 'GitLab・Harbor・ArgoCDによるデプロイ連携',
+    context: '社内で提供されていたKubernetes・Harbor・ArgoCD基盤に、新しいアプリケーションのビルドとデプロイの流れをつなぐ必要がありました。',
+    actions: [
+      'GitLab CIに、依存関係のインストール、アプリのビルド、Dockerイメージの作成とHarborへのPushの各ステージを構成しました。',
+      'マニフェストリポジトリのイメージタグ更新を、ArgoCDによる反映の流れにつなぎました。',
+      'ブランチごとの環境の切り分けや、Nginxのサービスパスなど、アプリケーションへのアクセス設定を扱いました。',
+    ],
+    result: 'ソースの変更からコンテナイメージのデプロイまでをつなぐ、アプリケーションのCI/CD連携を行いました。インフラは社内で提供されていたものを利用し、その上でアプリケーションのデプロイの流れを構成しました。',
+  },
+  'storybook': {
+    title: 'Storybook共有環境と静的ファイル配信の改善',
+    context: 'チームと企画担当者が共通UIを確認できる社内Storybook環境と、ビルド成果物の管理が必要でした。',
+    actions: [
+      'Storybookの静的ビルドと専用のCI/CD、NginxベースのDockerイメージによる共有用デプロイを構成しました。',
+      'Harbor・ArgoCDのデプロイの流れと連携させ、その後、PVCを使ったブランチごとの静的ファイル配信構成の改善に参加しました。',
+      'CIの実行環境とサービスクラスターの間でのPVCのアクセス・マウント条件を確認し、構成を調整しました。',
+    ],
+    result: 'UIコンポーネントの共有環境を提供し、静的ファイルの配信構成の改善に参加しました。PVC方式については、アクセス・マウント条件の確認とデプロイ構成の改善が担当範囲です。',
+  },
 };
 export function getWorks(language: Language) {
-  return works.map(work => ({
-    id: work.id,
-    experienceId: work.experienceId,
-    company: companies[work.experienceId][language],
-    title: language === 'ja' ? japaneseWork[work.id]?.title ?? work.title.en : work.title[language],
-    context: language === 'ja' ? japaneseWork[work.id]?.context ?? work.context.en : work.context[language],
-    actions: work.actions.map(action => action[language === 'ja' ? 'en' : language]),
-    result: work.result[language === 'ja' ? 'en' : language],
-    tags: work.tags,
-  }));
+  return works.map(work => {
+    const ja = language === 'ja' ? japaneseWork[work.id] : undefined;
+    const base = language === 'ja' ? 'en' : language;
+    return {
+      id: work.id,
+      experienceId: work.experienceId,
+      company: companies[work.experienceId][language],
+      title: ja?.title ?? work.title[base],
+      context: ja?.context ?? work.context[base],
+      actions: ja?.actions ?? work.actions.map(action => action[base]),
+      result: ja?.result ?? work.result[base],
+      tags: work.tags,
+    };
+  });
 }

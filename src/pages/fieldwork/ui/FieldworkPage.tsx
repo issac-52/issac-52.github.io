@@ -95,12 +95,12 @@ export function FieldworkPage({ section }: { section: FieldworkSection }) {
             choice: { ko: '비공개 Cloudflare R2에 사진·문서 저장', en: 'Photos and documents in a private Cloudflare R2 bucket', ja: '写真・文書を非公開のCloudflare R2に保存' },
             over: { ko: 'S3, Supabase Storage', en: 'S3 or Supabase Storage', ja: 'S3、Supabase Storage' },
             why: { ko: '야장관리자에서 비용을 비교했을 때 R2가 S3나 Supabase Storage보다 훨씬 가볍고 쌌습니다. DB에는 사진 참조만 두고, 파일은 공개 주소 없이 권한을 확인한 뒤에만 내려줍니다.', en: 'When I compared costs for the Field Survey Manager, R2 was much lighter and cheaper than S3 or Supabase Storage. The database keeps only references, and files are served after an authorization check, never through public URLs.', ja: '現地調査管理システムで費用を比較した際、R2はS3やSupabase Storageよりはるかに軽くて安価でした。DBには写真の参照だけを置き、ファイルは公開URLなしで権限を確認した後にだけ返します。' },
-            cost: { ko: 'DB와 저장소가 한 트랜잭션이 아니어서, 삭제는 대기열에 넣고 실패하면 다시 시도하게 했습니다.', en: 'The database and the bucket are not one transaction, so deletions go through a queue with retries.', ja: 'DBとストレージが一つのトランザクションではないため、削除は待ち行列に入れ、失敗したら再試行するようにしました。' },
+            cost: { ko: 'DB와 저장소가 한 트랜잭션이 아니어서, 삭제는 대기열에 넣고 실패하면 다시 시도하게 했습니다.', en: 'The database and the bucket are not one transaction, so deletions go through a queue with retries.', ja: 'DBとストレージが一つのトランザクションではないため、削除はキューに入れ、失敗したら再試行するようにしました。' },
           },
           {
             choice: { ko: 'NAVER 지도와 좌표 변환', en: 'NAVER Maps and geocoding', ja: 'NAVER地図と座標変換' },
             over: { ko: 'Google 지도', en: 'Google Maps', ja: 'Google マップ' },
-            why: { ko: '집 주소로 계량기를 찾아야 해서 국내 주소 검색 정확도가 중요했고, 현장 작업자들이 모두 NAVER 지도로 길을 찾고 있었습니다.', en: 'Meters are found from home addresses, so Korean address accuracy mattered, and field staff already navigated with NAVER Maps.', ja: '自宅の住所からメーターを探すため国内の住所検索の精度が重要で、現場の作業者も皆NAVER地図で道を調べていました。' },
+            why: { ko: '집 주소로 계량기를 찾아야 해서 국내 주소 검색 정확도가 중요했고, 현장 작업자들이 모두 NAVER 지도로 길을 찾고 있었습니다.', en: 'Meters are found from home addresses, so Korean address accuracy mattered, and field staff already navigated with NAVER Maps.', ja: '各戸の住所からメーターを探すため韓国の住所検索の精度が重要で、現場の作業者も皆NAVER地図で道を調べていました。' },
           },
           {
             choice: { ko: '서버 세션과 관리자 발급 계정', en: 'Server sessions and admin-issued accounts', ja: 'サーバーセッションと管理者発行アカウント' },
@@ -147,9 +147,9 @@ export function FieldworkPage({ section }: { section: FieldworkSection }) {
         ]}/>
       </Section>
 
-      <Section title={{ ko: '조회 성능 개선', en: 'Query performance', ja: '照会性能の改善' }}>
+      <Section title={{ ko: '조회 성능 개선', en: 'Query performance', ja: '一覧取得の性能改善' }}>
         {metrics}
-        <Prose>{{ ko: '목록 한 페이지를 읽을 때 수용가마다 상세·사진·검침을 따로 조회하는 구조를 찾아, 페이지 단위로 한 번에 읽도록 바꿨습니다. 가상 데이터 2만 건으로 전후를 측정했습니다.', en: 'The list endpoint loaded each site’s details, photos and readings separately. I changed it to read a whole page in bulk and measured before and after on a 20,000-site synthetic dataset.', ja: '一覧の1ページを読む際に需要家ごとに詳細・写真・検針を個別に取得していた構造を見つけ、ページ単位でまとめて読むように変えました。仮想データ2万件で改善前後を測定しました。' }}</Prose>
+        <Prose>{{ ko: '목록 한 페이지를 읽을 때 수용가마다 상세·사진·검침을 따로 조회하는 구조를 찾아, 페이지 단위로 한 번에 읽도록 바꿨습니다. 가상 데이터 2만 건으로 전후를 측정했습니다.', en: 'The list endpoint loaded each site’s details, photos and readings separately. I changed it to read a whole page in bulk and measured before and after on a 20,000-site synthetic dataset.', ja: '一覧の1ページを読む際に需要家ごとに詳細・写真・検針を個別に取得していた構造を見つけ、ページ単位でまとめて読むように変えました。ダミーデータ2万件で改善前後を測定しました。' }}</Prose>
         <a className="cs-more" href={`${base}/performance`}>{t({ ko: '성능 개선 기록 보기', en: 'Read the performance write-up', ja: '性能改善の記録を見る' })}<Arrow/></a>
       </Section>
 
@@ -196,7 +196,7 @@ function PerformanceContent({ metrics }: { metrics: JSX.Element }) {
   return <>
     <Section title={{ ko: '결과 요약', en: 'Summary', ja: '結果' }}>
       {metrics}
-      <Prose>{{ ko: '가상 수용가 2만 건, Java 21과 PostgreSQL 17의 개발 환경에서 측정한 값입니다. 실제 운영 응답 시간과는 다를 수 있어, 환경에 덜 흔들리는 SQL 실행 수를 핵심 지표로 봤습니다.', en: 'Measured in a development environment with 20,000 synthetic sites on Java 21 and PostgreSQL 17. Because timings vary with the environment, the SQL call count is the primary result.', ja: '仮想の需要家2万件、Java 21とPostgreSQL 17の開発環境で測定した値です。実際の本番の応答時間とは異なる可能性があるため、環境に左右されにくいSQL実行回数を主な指標としました。' }}</Prose>
+      <Prose>{{ ko: '가상 수용가 2만 건, Java 21과 PostgreSQL 17의 개발 환경에서 측정한 값입니다. 실제 운영 응답 시간과는 다를 수 있어, 환경에 덜 흔들리는 SQL 실행 수를 핵심 지표로 봤습니다.', en: 'Measured in a development environment with 20,000 synthetic sites on Java 21 and PostgreSQL 17. Because timings vary with the environment, the SQL call count is the primary result.', ja: 'ダミーの需要家データ2万件、Java 21とPostgreSQL 17の開発環境で測定した値です。実際の本番の応答時間とは異なる可能性があるため、環境に左右されにくいSQL実行回数を主な指標としました。' }}</Prose>
     </Section>
 
     <Section title={{ ko: '문제와 변경', en: 'Problem and change', ja: '問題と変更' }}>
@@ -208,7 +208,7 @@ function PerformanceContent({ metrics }: { metrics: JSX.Element }) {
 
     <Section title={{ ko: '측정 결과', en: 'Measurements', ja: '測定結果' }}>
       <figure className="cs-figure"><img src="/fieldwork/query-count.png" alt={t({ ko: 'SQL 실행 수: 20건 62에서 4회, 100건 302에서 4회', en: 'SQL calls: 62 to 4 for 20 rows, 302 to 4 for 100 rows', ja: 'SQL実行回数：20件で62回から4回、100件で302回から4回' })}/><figcaption>{t({ ko: '요청당 JDBC 실행 수', en: 'JDBC executions per request', ja: 'リクエストあたりのJDBC実行回数' })}</figcaption></figure>
-      <figure className="cs-figure"><img src="/fieldwork/latency.png" alt={t({ ko: '목록 조회 개선 전후 응답 시간', en: 'List latency before and after', ja: '一覧取得の改善前後の応答時間' })}/><figcaption>{t({ ko: '같은 데이터·환경·측정 코드, 조회별 10~20회 측정', en: 'Same data, environment and harness; 10–20 samples per scenario', ja: '同じデータ・環境・測定コード、照会ごとに10〜20回測定' })}</figcaption></figure>
+      <figure className="cs-figure"><img src="/fieldwork/latency.png" alt={t({ ko: '목록 조회 개선 전후 응답 시간', en: 'List latency before and after', ja: '一覧取得の改善前後の応答時間' })}/><figcaption>{t({ ko: '같은 데이터·환경·측정 코드, 조회별 10~20회 측정', en: 'Same data, environment and harness; 10–20 samples per scenario', ja: '同じデータ・環境・測定コード、クエリごとに10〜20回測定' })}</figcaption></figure>
       <div className="cs-table"><table>
         <thead><tr>{head.map(h => <th key={h.en}>{t(h)}</th>)}</tr></thead>
         <tbody>{results.comparisons.map(r => <tr key={r.name}><th>{t({ ko: r.label, en: r.labelEn, ja: jaScenario[r.name] })}</th><td>{r.beforeSql} → {r.afterSql}</td><td>{ms(r.beforeP50)} → {ms(r.afterP50)}</td><td>{ms(r.beforeP95)} → {ms(r.afterP95)}</td></tr>)}</tbody>
@@ -223,7 +223,7 @@ function PerformanceContent({ metrics }: { metrics: JSX.Element }) {
         { ko: '관리자와 작업자 각각 목록과 상세 응답을 비교하고, 필터·정렬·빈 페이지를 확인했습니다.', en: 'Compared list and detail responses for both roles, including filters, ordering and empty pages.', ja: '管理者と作業者それぞれで一覧と詳細の応答を比較し、フィルター・並び順・空のページを確認しました。' },
         { ko: `PostgreSQL 회귀 테스트 ${results.tests}개와 JAR 빌드를 통과했습니다.`, en: `Passed all ${results.tests} PostgreSQL regression tests and the JAR build.`, ja: `PostgreSQL回帰テスト${results.tests}件とJARビルドを通過しました。` },
       ]}/>
-      <p className="cs-note">{t({ ko: '조건: CPU 2개, JVM 힙 768MiB, 커넥션 풀 10, START 1만·END 5천 건. 서비스와 JSON 직렬화까지 측정했고 HTTP·인증 필터·Cloudflare는 제외했습니다. 공개 자료는 모두 가상 데이터입니다.', en: 'Conditions: 2 CPUs, 768 MiB JVM heap, pool size 10, 10k START and 5k END records. Service and JSON serialization were measured; HTTP filters and Cloudflare were excluded. All published data is synthetic.', ja: '条件：CPU 2個、JVMヒープ768MiB、コネクションプール10、START 1万件・END 5千件。サービスとJSONシリアライズまでを測定し、HTTP・認証フィルター・Cloudflareは除外しました。公開資料はすべて仮想データです。' })}</p>
+      <p className="cs-note">{t({ ko: '조건: CPU 2개, JVM 힙 768MiB, 커넥션 풀 10, START 1만·END 5천 건. 서비스와 JSON 직렬화까지 측정했고 HTTP·인증 필터·Cloudflare는 제외했습니다. 공개 자료는 모두 가상 데이터입니다.', en: 'Conditions: 2 CPUs, 768 MiB JVM heap, pool size 10, 10k START and 5k END records. Service and JSON serialization were measured; HTTP filters and Cloudflare were excluded. All published data is synthetic.', ja: '条件：CPU 2個、JVMヒープ768MiB、コネクションプール10、START 1万件・END 5千件。サービスとJSONシリアライズまでを測定し、HTTP・認証フィルター・Cloudflareは除外しました。公開している資料はすべてダミーデータです。' })}</p>
     </Section>
 
     <Section title={{ ko: '자료', en: 'Materials', ja: '資料' }}>
