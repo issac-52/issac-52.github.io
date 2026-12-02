@@ -12,7 +12,7 @@ export function MeterAdminPage() {
     title={{ ko: '야장관리자', en: 'Field Survey Manager', ja: '現地調査管理システム' }}
     status={{ ko: '실서비스 운영 중 · 유지보수', en: 'Live in production · Maintained', ja: '本番運用中・保守' }}
     summary={{
-      ko: '지방에서 직접 수도 조사를 하며 종이 야장(현장 기록지) 여러 장을 들고 다니던 업무를 옮겨 만든 관리 도구입니다. 계량기와 제수밸브·공기밸브·소화전 조사 대상을 Excel로 등록하면 현장에서 지침·사진·위치를 기록하고, 관리자가 진행 상황을 확인한 뒤 고객이 쓰던 Excel 양식 그대로 결과를 채워 제출합니다. 처음에는 혼자 쓰다가, 함께 일하는 업체가 공식 도구로 쓰고 있습니다.',
+      ko: '지방에서 직접 수도 조사를 하며 종이 야장(현장 기록지) 여러 장을 들고 다니던 업무를 옮겨 만든 관리 도구입니다. 계량기와 제수밸브, 공기밸브, 소화전 조사 대상을 Excel로 등록하면 현장에서 지침과 사진, 위치를 기록하고, 관리자가 진행 상황을 확인한 뒤 고객이 쓰던 Excel 양식 그대로 결과를 채워 제출합니다. 처음에는 혼자 쓰다가, 함께 일하는 업체가 공식 도구로 쓰고 있습니다.',
       en: 'A management tool I built while doing water surveys myself in the provinces, replacing the stack of paper field notes (yajang) I used to carry. Meter, valve and hydrant targets are imported from Excel, readings, photos and locations are recorded on site, and administrators review progress and export results into the customer’s own Excel template. I started as its only user; the partner company I work with now uses it as its official tool.',
       ja: '地方で自ら水道調査をしていた頃、紙の野帳（現場記録用紙）を何枚も持ち歩いていた業務を置き換えるために作った管理ツールです。メーターや仕切弁・空気弁・消火栓の調査対象をExcelで登録し、現場で指針・写真・位置を記録し、管理者が進捗を確認したうえで顧客のExcel様式のまま結果を書き込んで提出します。最初は自分一人で使っていましたが、現在は協力会社が公式ツールとして使っています。',
     }}
@@ -47,7 +47,7 @@ export function MeterAdminPage() {
         ]}
         caption={{ ko: '사진은 Presigned URL로 브라우저에서 R2에 직접 올립니다.', en: 'Photos upload directly from the browser to R2 through presigned URLs.', ja: '写真は署名付きURLでブラウザからR2へ直接アップロードします。' }}
       />
-      <Prose>{{ ko: '인증·수용가 조사·밸브 조사·Excel 처리를 기능 단위로 나누고, Supabase·R2 클라이언트와 공통 메뉴만 shared에 두었습니다. 조사 종류마다 다른 파싱 방식과 갱신 규칙이 각 기능 안에 모여 있습니다.', en: 'Authentication, consumer surveys, valve surveys and Excel processing live in separate feature modules; only the Supabase/R2 clients and shared navigation sit in a common layer. Each survey type keeps its own parsing and update rules next to its workflow.', ja: '認証・需要家調査・バルブ調査・Excel処理を機能単位で分け、Supabase・R2のクライアントと共通メニューだけをsharedに置きました。調査の種類ごとに異なる解析方法と更新ルールは、それぞれの機能の中にまとめています。' }}</Prose>
+      <Prose>{{ ko: '인증, 수용가 조사, 밸브 조사, Excel 처리를 기능 단위로 나누고, Supabase와 R2 클라이언트, 공통 메뉴만 shared에 두었습니다. 조사 종류마다 다른 파싱 방식과 갱신 규칙이 각 기능 안에 모여 있습니다.', en: 'Authentication, consumer surveys, valve surveys and Excel processing live in separate feature modules; only the Supabase/R2 clients and shared navigation sit in a common layer. Each survey type keeps its own parsing and update rules next to its workflow.', ja: '認証・需要家調査・バルブ調査・Excel処理を機能単位で分け、Supabase・R2のクライアントと共通メニューだけをsharedに置きました。調査の種類ごとに異なる解析方法と更新ルールは、それぞれの機能の中にまとめています。' }}</Prose>
     </Section>
 
     <Section title={{ ko: '왜 이렇게 선택했나', en: 'Why these choices', ja: 'なぜこの選択をしたか' }}>
@@ -74,7 +74,7 @@ export function MeterAdminPage() {
       <Decisions items={[
         {
           title: { ko: '다시 업로드해도 현장 입력값은 지킨다', en: 'Re-imports never overwrite field work', ja: '再アップロードしても現場の入力値は守る' },
-          body: { ko: '수용가 Excel은 블록과 도면번호로 기존 행과 대조해 이름·주소·구계량기번호·최종지침·블록만 갱신합니다. 조사값과 사진은 건드리지 않고, 파일에 없는 행도 지우지 않습니다. 밸브는 블록·밸브번호로 매칭하는 별도 규칙을 둡니다.', en: 'Consumer imports match existing rows by block and row number and update only name, address, old meter number, final reading and block. Survey values and photos are untouched, and rows missing from the file are kept. Valves use their own matching rule by block and valve number.', ja: '需要家のExcelはブロックと図面番号で既存の行と照合し、氏名・住所・旧メーター番号・最終指針・ブロックだけを更新します。調査値と写真には触れず、ファイルにない行も削除しません。バルブはブロックとバルブ番号で照合する別のルールを持ちます。' },
+          body: { ko: '수용가 Excel은 블록과 도면번호로 기존 행과 대조해 이름, 주소, 구계량기번호, 최종지침, 블록만 갱신합니다. 조사값과 사진은 건드리지 않고, 파일에 없는 행도 지우지 않습니다. 밸브는 블록·밸브번호로 매칭하는 별도 규칙을 둡니다.', en: 'Consumer imports match existing rows by block and row number and update only name, address, old meter number, final reading and block. Survey values and photos are untouched, and rows missing from the file are kept. Valves use their own matching rule by block and valve number.', ja: '需要家のExcelはブロックと図面番号で既存の行と照合し、氏名・住所・旧メーター番号・最終指針・ブロックだけを更新します。調査値と写真には触れず、ファイルにない行も削除しません。バルブはブロックとバルブ番号で照合する別のルールを持ちます。' },
         },
         {
           title: { ko: '제출 양식은 원본 그대로', en: 'Deliver in the customer’s own template', ja: '提出様式は元のまま' },
@@ -92,11 +92,11 @@ export function MeterAdminPage() {
     </Section>
 
     <Section title={{ ko: 'Claude Code로 개발한 방식', en: 'How I worked with Claude Code', ja: 'Claude Codeでの開発' }}>
-      <Prose>{{ ko: '구현은 Claude Code와 함께 진행하고, 요구사항·데이터 보존 범위·완료 기준·운영 반영은 제가 결정했습니다.', en: 'Implementation was done with Claude Code; requirements, data-preservation scope, acceptance criteria and production releases were my decisions.', ja: '実装はClaude Codeと進め、要件・データの保持範囲・完了基準・本番反映は私が決めました。' }}</Prose>
+      <Prose>{{ ko: '구현은 Claude Code와 함께 진행하고, 요구사항, 데이터 보존 범위, 완료 기준, 운영 반영은 제가 결정했습니다.', en: 'Implementation was done with Claude Code; requirements, data-preservation scope, acceptance criteria and production releases were my decisions.', ja: '実装はClaude Codeと進め、要件・データの保持範囲・完了基準・本番反映は私が決めました。' }}</Prose>
       <Bullets items={[
         { ko: 'Excel 처리를 바꾸기 전에 보존할 값과 갱신할 값을 먼저 정리합니다.', en: 'Define what to preserve and what to update before changing Excel logic.', ja: 'Excel処理を変える前に、保持する値と更新する値を先に整理します。' },
         { ko: 'AI가 만든 변경은 기존 업무 규칙과 소스에 대조해 검토합니다.', en: 'Review AI-written changes against existing business rules and code.', ja: 'AIが書いた変更は、既存の業務ルールとソースに照らしてレビューします。' },
-        { ko: '운영 반영 전 업로드·추출·권한·사진·지도를 실제 시나리오로 확인합니다.', en: 'Check imports, exports, roles, photos and maps with real scenarios before release.', ja: '本番反映の前に、取り込み・出力・権限・写真・地図を実際のシナリオで確認します。' },
+        { ko: '운영 반영 전 업로드, 추출, 권한, 사진, 지도를 실제 시나리오로 확인합니다.', en: 'Check imports, exports, roles, photos and maps with real scenarios before release.', ja: '本番反映の前に、取り込み・出力・権限・写真・地図を実際のシナリオで確認します。' },
       ]}/>
     </Section>
 

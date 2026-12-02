@@ -80,7 +80,7 @@ const works: Work[] = [
       { ko: '변경 이력 로그를 추가하고 미링크 상품 관리를 위한 Elasticsearch 필드를 확장했습니다.', en: 'Added change-history logging and extended Elasticsearch fields to support unlinked products.' },
       { ko: '링크·미링크 상태 전환 시 ES와 Altibase 간 데이터를 변환·반영하는 연계 로직을 개발했습니다.', en: 'Implemented data conversion and synchronization between Elasticsearch and Altibase during linking-state transitions.' },
     ],
-    result: { ko: '링크 상태에 따라 저장소가 달라지는 인증·보증 정보의 관리 범위를 확장했습니다.', en: 'Extended certification and warranty management across both linked and unlinked products.' },
+    result: { ko: '링크 상태에 따라 저장소가 달라지는 인증·보증 정보를 미링크 상품까지 관리할 수 있게 했습니다.', en: 'Extended certification and warranty management across both linked and unlinked products.' },
     tags: ['Java / Spring', 'Altibase', 'Elasticsearch', 'SQL'],
   },
   {
@@ -103,10 +103,10 @@ const works: Work[] = [
     context: { ko: '2025.01–2026.01, 별도로 운영되던 두 서비스의 백오피스 기능을 통합할 신규 관리자 플랫폼을 4인 TF에서 개발했습니다. 기존 JSP 화면의 동작을 분석해 새 화면으로 옮겼습니다.', en: 'From Jan 2025 to Jan 2026, worked in a four-person team on a new administration platform to bring together back-office functions from two independently operated services, analyzing the behavior of the existing JSP screens.' },
     actions: [
       { ko: 'Next.js·모노레포·FSD 기반 디렉터리와 기능 모듈 구조를 구성했습니다.', en: 'Organized frontend directories and feature modules using Next.js, a monorepo and Feature-Sliced Design.' },
-      { ko: '회원·권한 UI, 사용자 역할·메뉴 권한 조회를 GraphQL·Apollo Client와 연동했습니다.', en: 'Integrated member and permission interfaces, role lookups and menu permissions with GraphQL and Apollo Client.' },
-      { ko: '계층형 카테고리 선택·적용 전 미리보기를 구현하고, 검색·트리·테이블 등 공통 컴포넌트 10종 이상을 분리했습니다.', en: 'Built hierarchical category selection with a pre-apply preview, and extracted 10+ shared components including search, tree and table.' },
+      { ko: '회원·권한 UI와 사용자 역할, 메뉴 권한 조회를 GraphQL과 Apollo Client로 연동했습니다.', en: 'Integrated member and permission interfaces, role lookups and menu permissions with GraphQL and Apollo Client.' },
+      { ko: '계층형 카테고리 선택과 적용 전 미리보기를 구현하고, 검색, 트리, 테이블 등 공통 컴포넌트 10종 이상을 분리했습니다.', en: 'Built hierarchical category selection with a pre-apply preview, and extracted 10+ shared components including search, tree and table.' },
     ],
-    result: { ko: '점진 전환을 위한 신규 UI 기반과 공통 관리 기능을 마련했습니다. 담당 범위는 프론트엔드 구조·기능과 기존 권한 API 연동입니다.', en: 'Delivered shared administration functions and a new UI foundation for incremental migration. My scope covered frontend structure, feature development and integration with existing permission APIs.' },
+    result: { ko: '두 서비스의 백오피스를 점진적으로 옮겨 올 신규 UI 기반과 회원·권한·카테고리 관리 화면을 마련했습니다.', en: 'Delivered a new UI foundation for migrating both back offices incrementally, along with member, permission and category management screens.' },
     tags: ['Next.js', 'React', 'TypeScript', 'GraphQL', 'Apollo Client', 'Zustand', 'FSD'],
   },
   {
@@ -115,9 +115,9 @@ const works: Work[] = [
     title: { ko: '뉴오피스 프론트엔드 Blue-Green 배포 개선', en: 'Blue-green deployment for the New Office frontend' },
     context: { ko: '뉴오피스 프론트엔드(Next.js·React)는 Docker 컨테이너를 재시작하는 방식으로 배포해, 배포 때마다 화면이 5~10초 끊겼습니다.', en: 'The New Office frontend (Next.js/React) was deployed by restarting its Docker container, so every deployment took the site down for 5–10 seconds.' },
     actions: [
-      { ko: 'Docker Compose로 Blue·Green 환경을 구성해 기존 운영 버전과 신규 버전을 별도 컨테이너로 실행하도록 구성했습니다.', en: 'Configured blue and green environments with Docker Compose so the live and new versions could run in separate containers.' },
+      { ko: 'Docker Compose로 Blue-Green 환경을 만들어 기존 운영 버전과 신규 버전을 별도 컨테이너로 실행하게 했습니다.', en: 'Configured blue and green environments with Docker Compose so the live and new versions could run in separate containers.' },
       { ko: '신규 버전 컨테이너를 배포하는 Shell Script를 직접 작성했습니다.', en: 'Wrote shell scripts to deploy the new-version container.' },
-      { ko: 'Nginx 리버스 프록시 설정을 변경해 Blue·Green 환경 간 트래픽 전환을 구현했습니다.', en: 'Implemented traffic switching between blue and green environments by updating the Nginx reverse proxy configuration.' },
+      { ko: 'Nginx 리버스 프록시 설정을 변경해 Blue와 Green 사이의 트래픽 전환을 구현했습니다.', en: 'Implemented traffic switching between blue and green environments by updating the Nginx reverse proxy configuration.' },
     ],
     result: { ko: '새 버전 컨테이너가 뜬 뒤 트래픽을 넘기는 방식으로 바꿔, 배포마다 생기던 5~10초 중단 없이 기존 서비스를 유지하며 배포합니다. 버전은 날짜 태그와 릴리즈로 관리해 몇 차례 롤백도 문제없이 진행했습니다.', en: 'Traffic now switches only after the new container is up, so deployments no longer cause the 5–10 second outage. Versions are tracked with date tags and releases, which kept several rollbacks straightforward.' },
     tags: ['Next.js', 'React', 'Docker', 'Docker Compose', 'Shell Script', 'Nginx'],
@@ -132,7 +132,7 @@ const works: Work[] = [
       { ko: '매니페스트 저장소의 이미지 태그 갱신을 ArgoCD 반영 흐름에 연결했습니다.', en: 'Connected image-tag updates in the manifest repository to the ArgoCD delivery flow.' },
       { ko: '브랜치별 환경 구분과 Nginx 서비스 경로 등 애플리케이션 접근 설정을 다뤘습니다.', en: 'Worked on branch-specific environments and application access settings, including Nginx service paths.' },
     ],
-    result: { ko: '소스 변경부터 컨테이너 이미지 배포까지 이어지는 앱 CI/CD 연동을 수행했습니다. 기존에 제공된 인프라 위에서 애플리케이션 배포 흐름을 구성했습니다.', en: 'Integrated application delivery from source changes through container image deployment. The delivery flow ran on infrastructure already provided by the organization.' },
+    result: { ko: '소스 변경이 이미지 빌드, Harbor 푸시, ArgoCD 반영으로 이어지는 배포 흐름을 신규 애플리케이션에 연결했습니다.', en: 'Connected the new application to a delivery flow that runs from a source change through image build and Harbor push to an ArgoCD deployment.' },
     tags: ['GitLab CI/CD', 'Docker', 'Harbor', 'Kubernetes', 'ArgoCD', 'Nginx'],
   },
   {
@@ -145,7 +145,7 @@ const works: Work[] = [
       { ko: 'Harbor·ArgoCD 배포 흐름을 연동하고, 이후 PVC를 통한 브랜치별 정적 파일 제공 구조 개선에 참여했습니다.', en: 'Integrated Harbor and ArgoCD delivery, then participated in improving branch-specific static-file delivery using a PVC.' },
       { ko: 'CI 실행 위치와 서비스 클러스터 사이의 PVC 접근·마운트 조건을 확인해 구성을 조정했습니다.', en: 'Checked PVC access and mounting constraints between CI execution and the service cluster, and adjusted the configuration.' },
     ],
-    result: { ko: 'UI 컴포넌트 공유 환경을 제공하고 정적 파일 배포 구조 개선에 참여했습니다. PVC 방식은 접근·마운트 조건 검토와 배포 구성 개선에 참여한 범위입니다.', en: 'Provided a shared UI component environment and contributed to static delivery improvements. My PVC work covered access and mounting checks and deployment configuration improvements.' },
+    result: { ko: '팀과 기획자가 공통 UI를 확인하는 내부 Storybook 환경을 제공했고, 브랜치별 정적 파일 제공 구조 개선에 참여했습니다.', en: 'Gave the team and product stakeholders an internal Storybook for reviewing shared UI, and contributed to the branch-specific static-file delivery improvements.' },
     tags: ['Storybook', 'GitLab CI/CD', 'Docker', 'Nginx', 'Kubernetes PVC'],
   },
 ];
@@ -230,7 +230,7 @@ const japaneseWork: Record<string, { title: string; context: string; actions: st
       '会員・権限のUIと、ユーザーロール・メニュー権限の取得をGraphQL・Apollo Clientと連携させました。',
       '階層型カテゴリの選択と適用前プレビューを実装し、検索・ツリー・テーブルなど10種類以上の共通コンポーネントを切り出しました。',
     ],
-    result: '段階的な移行に向けた新しいUI基盤と、共通の管理機能を整えました。担当範囲はフロントエンドの構成・機能開発と、既存の権限APIとの連携です。',
+    result: '2つのサービスのバックオフィスを段階的に移行するための新しいUI基盤と、会員・権限・カテゴリの管理画面を整えました。',
   },
   'blue-green': {
     title: 'New OfficeフロントエンドのBlue-Greenデプロイ',
@@ -250,7 +250,7 @@ const japaneseWork: Record<string, { title: string; context: string; actions: st
       'マニフェストリポジトリのイメージタグ更新を、ArgoCDによる反映の流れにつなぎました。',
       'ブランチごとの環境の切り分けや、Nginxのサービスパスなど、アプリケーションへのアクセス設定を扱いました。',
     ],
-    result: 'ソースの変更からコンテナイメージのデプロイまでをつなぐ、アプリケーションのCI/CD連携を行いました。インフラは社内で提供されていたものを利用し、その上でアプリケーションのデプロイの流れを構成しました。',
+    result: 'ソースの変更からイメージのビルド、HarborへのPush、ArgoCDによる反映までがつながるデプロイの流れを、新しいアプリケーションに組み込みました。',
   },
   'storybook': {
     title: 'Storybook共有環境と静的ファイル配信の改善',
@@ -260,7 +260,7 @@ const japaneseWork: Record<string, { title: string; context: string; actions: st
       'Harbor・ArgoCDのデプロイの流れと連携させ、その後、PVCを使ったブランチごとの静的ファイル配信構成の改善に参加しました。',
       'CIの実行環境とサービスクラスターの間でのPVCのアクセス・マウント条件を確認し、構成を調整しました。',
     ],
-    result: 'UIコンポーネントの共有環境を提供し、静的ファイルの配信構成の改善に参加しました。PVC方式については、アクセス・マウント条件の確認とデプロイ構成の改善が担当範囲です。',
+    result: 'チームと企画担当者が共通UIを確認できる社内Storybook環境を提供し、ブランチごとの静的ファイル配信構成の改善に参加しました。',
   },
 };
 export function getWorks(language: Language) {

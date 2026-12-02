@@ -29,7 +29,7 @@ export function DetailModal() {
         <h2 className="detail-title mb-5 pr-16">{work.title}</h2>
         <div className="case-section"><h3>{ja ? '背景・課題' : en ? 'Context' : '배경과 문제'}</h3><p>{work.context}</p></div>
         <div className="case-section"><h3>{ja ? '担当したこと' : en ? 'My contribution' : '담당한 일'}</h3><ul>{work.actions.map(action => <li key={action}>{action}</li>)}</ul></div>
-        <div className="case-section"><h3>{ja ? '成果・担当範囲' : en ? 'Outcome & scope' : '결과와 담당 범위'}</h3><p>{work.result}</p></div>
+        <div className="case-section"><h3>{ja ? '成果' : en ? 'Outcome' : '결과'}</h3><p>{work.result}</p></div>
         <div className="flex flex-wrap gap-1.5">{work.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}</div>
       </> : item && <>
         <Eyebrow>{target?.kind === 'experience' ? 'WORK EXPERIENCE' : 'SIDE PROJECT'}</Eyebrow>

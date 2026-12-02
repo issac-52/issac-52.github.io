@@ -154,7 +154,7 @@ export function FieldworkPage({ section }: { section: FieldworkSection }) {
       </Section>
 
       <Section title={{ ko: 'AI가 만든 코드에서 찾아 고친 문제', en: 'Defects I found in AI-written code', ja: 'AIが書いたコードで見つけて直した問題' }}>
-        <Prose>{{ ko: '구현은 Codex가 맡고, 업무 규칙·데이터 보호 범위·배포와 PR 병합은 제가 결정했습니다. 운영 중 보고된 실패나 점검에서 찾은 문제는 먼저 실패하는 테스트로 재현한 뒤 고쳤습니다.', en: 'Codex wrote the implementation; business rules, data-protection scope, deployments and PR merges were my decisions. Failures reported in production or found in review were first reproduced as failing tests, then fixed.', ja: '実装はCodexが担当し、業務ルール・データ保護の範囲・デプロイとPRのマージは私が決めました。運用中に報告された失敗や点検で見つけた問題は、まず失敗するテストで再現してから修正しました。' }}</Prose>
+        <Prose>{{ ko: '구현은 Codex가 맡고, 업무 규칙, 데이터 보호 범위, 배포와 PR 병합은 제가 결정했습니다. 운영 중 보고된 실패나 점검에서 찾은 문제는 먼저 실패하는 테스트로 재현한 뒤 고쳤습니다.', en: 'Codex wrote the implementation; business rules, data-protection scope, deployments and PR merges were my decisions. Failures reported in production or found in review were first reproduced as failing tests, then fixed.', ja: '実装はCodexが担当し、業務ルール・データ保護の範囲・デプロイとPRのマージは私が決めました。運用中に報告された失敗や点検で見つけた問題は、まず失敗するテストで再現してから修正しました。' }}</Prose>
         <Decisions items={[
           {
             title: { ko: '연결이 끊긴 순간의 중복 전송', en: 'Duplicate sends when the connection drops', ja: '接続が切れた瞬間の重複送信' },
@@ -223,7 +223,7 @@ function PerformanceContent({ metrics }: { metrics: JSX.Element }) {
         { ko: '관리자와 작업자 각각 목록과 상세 응답을 비교하고, 필터·정렬·빈 페이지를 확인했습니다.', en: 'Compared list and detail responses for both roles, including filters, ordering and empty pages.', ja: '管理者と作業者それぞれで一覧と詳細の応答を比較し、フィルター・並び順・空のページを確認しました。' },
         { ko: `PostgreSQL 회귀 테스트 ${results.tests}개와 JAR 빌드를 통과했습니다.`, en: `Passed all ${results.tests} PostgreSQL regression tests and the JAR build.`, ja: `PostgreSQL回帰テスト${results.tests}件とJARビルドを通過しました。` },
       ]}/>
-      <p className="cs-note">{t({ ko: '조건: CPU 2개, JVM 힙 768MiB, 커넥션 풀 10, START 1만·END 5천 건. 서비스와 JSON 직렬화까지 측정했고 HTTP·인증 필터·Cloudflare는 제외했습니다. 공개 자료는 모두 가상 데이터입니다.', en: 'Conditions: 2 CPUs, 768 MiB JVM heap, pool size 10, 10k START and 5k END records. Service and JSON serialization were measured; HTTP filters and Cloudflare were excluded. All published data is synthetic.', ja: '条件：CPU 2個、JVMヒープ768MiB、コネクションプール10、START 1万件・END 5千件。サービスとJSONシリアライズまでを測定し、HTTP・認証フィルター・Cloudflareは除外しました。公開している資料はすべてダミーデータです。' })}</p>
+      <p className="cs-note">{t({ ko: '조건: CPU 2개, JVM 힙 768MiB, 커넥션 풀 10, START 1만 건, END 5천 건. 서비스와 JSON 직렬화까지 측정했고 HTTP, 인증 필터, Cloudflare는 제외했습니다. 공개 자료는 모두 가상 데이터입니다.', en: 'Conditions: 2 CPUs, 768 MiB JVM heap, pool size 10, 10k START and 5k END records. Service and JSON serialization were measured; HTTP filters and Cloudflare were excluded. All published data is synthetic.', ja: '条件：CPU 2個、JVMヒープ768MiB、コネクションプール10、START 1万件・END 5千件。サービスとJSONシリアライズまでを測定し、HTTP・認証フィルター・Cloudflareは除外しました。公開している資料はすべてダミーデータです。' })}</p>
     </Section>
 
     <Section title={{ ko: '자료', en: 'Materials', ja: '資料' }}>

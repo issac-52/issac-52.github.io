@@ -6,7 +6,7 @@ export function WeeklyBlogPage() {
     title={{ ko: 'Browinfo · 주간 매거진', en: 'Browinfo · Weekly Magazine', ja: 'Browinfo · 週刊マガジン' }}
     status={{ ko: '공개 운영 중 · browinfo.com', en: 'Live at browinfo.com', ja: '公開運用中・browinfo.com' }}
     summary={{
-      ko: 'ChatGPT로 작성한 주간 기사를 받아 출처를 자동으로 검사하고, 통과한 글은 바로 발행하는 매거진입니다. 처음에는 모든 글을 관리자가 승인했지만, 운영해 보니 글마다 수정·출처 재검사·저장·발행을 반복하느라 발행이 밀려서 자동 검사를 통과한 글은 즉시 발행하도록 바꿨습니다.',
+      ko: 'ChatGPT로 작성한 주간 기사를 받아 출처를 자동으로 검사하고, 통과한 글은 바로 발행하는 매거진입니다. 처음에는 모든 글을 관리자가 승인했지만, 운영해 보니 글마다 수정, 출처 재검사, 저장, 발행을 반복하느라 발행이 밀려서 자동 검사를 통과한 글은 즉시 발행하도록 바꿨습니다.',
       en: 'A weekly magazine that takes articles written in ChatGPT, checks their sources automatically and publishes the ones that pass. Every article used to need administrator approval, but in practice editing, re-checking sources, saving and publishing each one delayed issues, so articles that pass the automated checks now go live immediately.',
       ja: 'ChatGPTで書いた週刊記事を受け取り、出典を自動で検査し、通過した記事をすぐに公開するマガジンです。当初はすべての記事を管理者が承認していましたが、運用してみると記事ごとに修正・出典の再検査・保存・公開を繰り返すために公開が遅れたため、自動検査を通過した記事は即時公開するように変えました。',
     }}
@@ -54,7 +54,7 @@ export function WeeklyBlogPage() {
         {
           choice: { ko: '자동 검사를 통과하면 즉시 발행', en: 'Publish immediately when automated checks pass', ja: '自動検査を通過すれば即時公開' },
           over: { ko: '모든 글을 관리자가 승인', en: 'administrator approval for every article', ja: 'すべての記事を管理者が承認' },
-          why: { ko: '운영해 보니 글마다 수정, 출처 재검사, 저장, 발행 네 단계를 거쳐야 해서 발행이 계속 밀렸습니다. 사람이 하던 확인 중 기계가 판단할 수 있는 출처 접근·문단 근거·분량만 남기고, 통과한 글은 바로 발행합니다.', en: 'In practice every article needed four steps — edit, re-check sources, save, publish — and issues kept slipping. I kept only the checks a machine can decide (source access, citations, length) and publish whatever passes.', ja: '運用してみると、記事ごとに修正・出典の再検査・保存・公開の4段階が必要で、公開が遅れ続けました。人が行っていた確認のうち機械で判断できる出典へのアクセス・段落の根拠・分量だけを残し、通過した記事はすぐに公開します。' },
+          why: { ko: '운영해 보니 글마다 수정, 출처 재검사, 저장, 발행 네 단계를 거쳐야 해서 발행이 계속 밀렸습니다. 사람이 하던 확인 중 기계가 판단할 수 있는 출처 접근·문단 근거·분량만 남기고, 통과한 글은 바로 발행합니다.', en: 'In practice every article needed four steps (edit, re-check sources, save, publish), and issues kept slipping. I kept only the checks a machine can decide (source access, citations, length) and publish whatever passes.', ja: '運用してみると、記事ごとに修正・出典の再検査・保存・公開の4段階が必要で、公開が遅れ続けました。人が行っていた確認のうち機械で判断できる出典へのアクセス・段落の根拠・分量だけを残し、通過した記事はすぐに公開します。' },
           cost: { ko: '사실·맥락·이용 조건을 사람이 보지 않은 글이 공개될 수 있습니다. 그래서 자동 발행에서는 이미지·표를 쓰지 않고 인용을 최소로 하도록 작성 지침을 바꿨고, 문제가 있는 글은 관리 화면에서 반려해 내립니다.', en: 'Articles can go live without a person checking facts, context or usage terms. To limit that, the writing instructions now forbid images and tables and keep quotes minimal, and problem articles are rejected from the admin screen.', ja: '事実・文脈・利用条件を人が確認していない記事が公開され得ます。そのため自動公開では画像や表を使わず引用を最小限にするよう執筆指示を変え、問題のある記事は管理画面で差し戻して取り下げます。' },
         },
         {
