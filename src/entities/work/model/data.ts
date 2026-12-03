@@ -97,6 +97,19 @@ const works: Work[] = [
     tags: ['PHP', 'Cron', 'SQL', 'CSV / XLS'],
   },
   {
+    id: 'cdc-migration',
+    experienceId: 'exp-1',
+    title: { ko: 'DB 이관(Altibase → PostgreSQL) CDC 연동과 정합성 테스트', en: 'CDC integration and consistency testing for an Altibase-to-PostgreSQL migration' },
+    context: { ko: '2024.09–2025.03, 다나와사업부 운영 DB를 Altibase에서 PostgreSQL로 옮기는 작업의 초기 단계에 참여했습니다. Debezium은 Altibase용 CDC 커넥터를 제공하지 않았습니다.', en: 'From Sep 2024 to Mar 2025, took part in the early phase of moving the Danawa Division production database from Altibase to PostgreSQL. Debezium had no CDC connector for Altibase.' },
+    actions: [
+      { ko: '사내에 있던 Altibase→MariaDB 적재 경로를 활용해, MariaDB binlog를 Debezium으로 읽고 Kafka와 JDBC Sink를 거쳐 PostgreSQL에 반영하는 연동 구성에 참여했습니다.', en: 'Using an existing in-house Altibase-to-MariaDB load path, helped set up a pipeline in which Debezium reads the MariaDB binlog and changes flow through Kafka and a JDBC sink into PostgreSQL.' },
+      { ko: 'zero date(0000-00-00)의 NULL 변환, epoch 값과 시간대 보정 등 이기종 DB 사이의 날짜·시간 타입 불일치를 테스트로 확인했습니다.', en: 'Tested date and time mismatches between the databases, including converting zero dates (0000-00-00) to NULL and handling epoch values and time-zone offsets.' },
+      { ko: 'CDC 메시지에서 한글이 깨지는 문제를 인코딩 구간별로 확인하고, 시간대 변환 SMT를 당시 Debezium 1.x 버전에서 쓸 수 없는 호환성 문제를 검토했습니다.', en: 'Traced garbled Korean text in CDC messages stage by stage, and looked into a compatibility issue: the time-zone conversion SMT was not available in the Debezium 1.x version in use.' },
+    ],
+    result: { ko: '초기 연동 구성과 정합성 테스트까지 맡았고, 이후 통합 관리자 플랫폼 TF로 옮겨 최종 전환은 다른 담당자가 진행했습니다.', en: 'Owned the early integration and consistency testing; I then moved to the unified admin platform team, and others carried out the final cutover.' },
+    tags: ['Debezium', 'Kafka Connect', 'MariaDB', 'PostgreSQL', 'CDC'],
+  },
+  {
     id: 'platform',
     experienceId: 'exp-1',
     title: { ko: '에누리·다나와 통합 관리자 플랫폼', en: 'Unified Enuri–Danawa administration platform' },
@@ -221,6 +234,16 @@ const japaneseWork: Record<string, { title: string; context: string; actions: st
       'CSV/XLSの結果ファイルを生成し、管理者が自分でダウンロードできる流れを作りました。',
     ],
     result: '管理者が元ファイルをアップロードして結果を自分でダウンロードできるようになり、開発者が週5〜6回（1回30分〜1時間）行っていた手作業がなくなりました。',
+  },
+  'cdc-migration': {
+    title: 'DB移行（Altibase → PostgreSQL）のCDC連携と整合性テスト',
+    context: '2024年9月〜2025年3月、Danawa事業部の本番DBをAltibaseからPostgreSQLへ移行する作業の初期段階に参加しました。DebeziumにはAltibase用のCDCコネクタがありませんでした。',
+    actions: [
+      '社内にあったAltibase→MariaDBの連携経路を活用し、MariaDBのbinlogをDebeziumで読み取り、KafkaとJDBC Sinkを経てPostgreSQLに反映する連携の構成に参加しました。',
+      'ゼロ日付（0000-00-00）のNULL変換、エポック値やタイムゾーンの補正など、異なるDB間の日付・時刻型の不一致をテストで確認しました。',
+      'CDCメッセージで韓国語が文字化けする問題を経路ごとに確認し、タイムゾーン変換SMTが当時のDebezium 1.xでは使えないというバージョン互換性の問題を調べました。',
+    ],
+    result: '初期の連携構成と整合性テストまでを担当し、その後は統合管理プラットフォームのチームに移ったため、最終的な切り替えは他の担当者が行いました。',
   },
   'platform': {
     title: 'Enuri・Danawa統合管理プラットフォーム',
