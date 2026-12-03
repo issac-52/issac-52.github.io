@@ -23,6 +23,18 @@ export function MeterAdminPage() {
       { href: videoUrl, label: { ko: '시연 영상', en: 'Demo video', ja: 'デモ動画' } },
     ]}
   >
+    <Section title={{ ko: '만든 배경과 채택 과정', en: 'Why I built it, and how it was adopted', ja: '作った背景と採用までの流れ' }}>
+      <Prose>{{ ko: '전 회사를 퇴사한 뒤 지인의 일을 도우러 지방에서 상수도 수용가 조사를 직접 했습니다. 함께 일하던 조사원들은 B4 크기의 지도 20~30장과 수용가 주소·이름이 적힌 A4 기록지 20~30장을 차에 싣고 다니며, 지도를 일일이 확인하고 종이에 손으로 기록했습니다. 조사는 건당으로 돈을 받는 일이라 종이를 뒤지고 적는 시간이 곧 손해였고, 그 시간을 줄이려고 Claude Code로 바로 쓸 수 있는 웹앱을 만들었습니다.', en: 'After leaving my previous company, I spent some time in the provinces helping an acquaintance with water-meter surveys, doing the fieldwork myself. The other surveyors carried 20–30 B4 map sheets and 20–30 A4 sheets of addresses and names in their cars, checking the maps by hand and writing everything on paper. The work is paid per site, so every minute spent searching paper and writing was lost income. To cut that time, I used Claude Code to build a web app I could use right away.', ja: '前の会社を退職した後、知人の仕事を手伝うために地方で上水道の需要家調査を自ら行いました。一緒に働く調査員たちは、B4サイズの地図20〜30枚と、需要家の住所・氏名が書かれたA4の記録用紙20〜30枚を車に積んで回り、地図を一枚ずつ確認しながら紙に手書きで記録していました。調査は件数ごとの報酬なので、紙を探して書く時間はそのまま損失でした。その時間を減らすため、Claude Codeですぐに使えるWebアプリを作りました。' }}</Prose>
+      <Flow steps={[
+        { ko: '처음에는 혼자 쓰는 도구: Supabase에 데이터만 올리고 화면만 구성, 사진 저장소는 만들지 않음', en: 'Started as a tool just for me: data in Supabase and a front end, with no photo storage', ja: '最初は自分専用のツール：Supabaseにデータを置いて画面だけを作り、写真ストレージは作らない' },
+        { ko: '제가 쓰는 모습을 본 다른 조사원들이 쓰고 싶어 해 프로토타입으로 배포', en: 'Other surveyors saw me using it and asked for it, so I deployed it as a prototype', ja: '私が使う様子を見た他の調査員が使いたいと言い、プロトタイプとして公開' },
+        { ko: '협력 업체 담당자가 직원들이 정식으로 쓸 수 있게 해 달라고 요청', en: 'The partner company asked to make it an official tool for its staff', ja: '協力会社の担当者から、社員が正式に使えるようにしてほしいと依頼' },
+        { ko: '사진 저장소(Cloudflare R2) 등 처음에 만들지 않았던 부분을 다시 설계', en: 'Redesigned what I had left out at first, starting with photo storage on Cloudflare R2', ja: '写真ストレージ（Cloudflare R2）など、最初に作らなかった部分を改めて設計' },
+        { ko: '협력 업체 공식 도구로 채택, 이후 정산과 HWPX 출력을 더한 수도관리자로 확장', en: 'Adopted as the partner company’s official tool, later extended into the Water Operations Manager with settlement and HWPX export', ja: '協力会社の公式ツールとして採用され、その後、精算とHWPX出力を加えた水道現場業務管理システムへ拡張' },
+      ]}/>
+      <Prose>{{ ko: '처음부터 모든 기능을 만들지 않고, 실제 사용자가 생길 때 필요한 만큼 다시 설계한 것이 빠른 출시와 채택으로 이어졌습니다.', en: 'Not building everything up front, and redesigning only as much as real users needed, is what let it ship fast and get adopted.', ja: '最初からすべての機能を作らず、実際の利用者が現れたときに必要な分だけ設計し直したことが、素早いリリースと採用につながりました。' }}</Prose>
+    </Section>
+
     <Section title={{ ko: '업무 흐름', en: 'Workflow', ja: '業務フロー' }}>
       <Flow steps={[
         { ko: 'Excel로 수용가·밸브 목록 등록, 업로드 전 미리보기', en: 'Import consumer and valve lists from Excel, with a preview before upload', ja: 'Excelで需要家・バルブ一覧を登録し、アップロード前にプレビュー' },
