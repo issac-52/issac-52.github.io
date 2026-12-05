@@ -128,3 +128,61 @@ export function Choices({ items }: { items: { choice: L; over: L; why: L; cost?:
     <dd><p>{t(item.why)}</p>{item.cost && <p className="cs-cost"><b>{t(choiceUi.cost)}</b> {t(item.cost)}</p>}</dd>
   </div>)}</dl>;
 }
+
+export type ArchNode = {
+  id: string; x: number; y: number; w?: number; h?: number;
+  title: string | L; sub?: L;
+  tone?: 'main' | 'store' | 'ext' | 'soft';
+};
+export type ArchEdge = { from: string; to: string; label?: L; dashed?: boolean; labelAt?: number; dy?: number };
+export type ArchGroup = { x: number; y: number; w: number; h: number; label: L };
+
+/** Architecture drawing as inline SVG: boxes, arrows and dashed groups. Coordinates are in viewBox units. */
+export function ArchDiagram({ width, height, nodes, edges, groups = [], caption, label }: {
+  width: number; height: number; nodes: ArchNode[]; edges: ArchEdge[]; groups?: ArchGroup[]; caption?: L; label: L;
+}) {
+  const t = useT();
+  const text = (v: string | L) => typeof v === 'string' ? v : t(v);
+  const box = (n: ArchNode) => ({ x: n.x, y: n.y, w: n.w ?? 150, h: n.h ?? (n.sub ? 54 : 40) });
+  const byId = Object.fromEntries(nodes.map(n => [n.id, box(n)]));
+  const clip = (b: { x: number; y: number; w: number; h: number }, tx: number, ty: number) => {
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = tx - cx, dy = ty - cy;
+    const s = Math.min(dx === 0 ? Infinity : (b.w / 2) / Math.abs(dx), dy === 0 ? Infinity : (b.h / 2) / Math.abs(dy));
+    return [cx + dx * s, cy + dy * s];
+  };
+  return <figure className="cs-arch">
+    <div className="cs-arch-scroll">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t(label)} style={{ minWidth: Math.min(width, 640) }}>
+        <defs>
+          <marker id="cs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" className="cs-arch-head"/>
+          </marker>
+        </defs>
+        {groups.map(g => <g key={g.label.en} className="cs-arch-group">
+          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="10"/>
+          <text x={g.x + 12} y={g.y + 18}>{t(g.label)}</text>
+        </g>)}
+        {edges.map(e => {
+          const a = byId[e.from], b = byId[e.to];
+          const [x1, y1] = clip(a, b.x + b.w / 2, b.y + b.h / 2);
+          const [x2, y2] = clip(b, a.x + a.w / 2, a.y + a.h / 2);
+          const k = e.labelAt ?? 0.5;
+          const lx = x1 + (x2 - x1) * k, ly = y1 + (y2 - y1) * k + (e.dy ?? 0);
+          return <g key={e.from + e.to} className={'cs-arch-edge' + (e.dashed ? ' dashed' : '')}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} markerEnd="url(#cs-arrow)"/>
+            {e.label && <text x={lx} y={ly - 5} textAnchor="middle" className="cs-arch-label">{t(e.label)}</text>}
+          </g>;
+        })}
+        {nodes.map(n => {
+          const b = box(n);
+          return <g key={n.id} className={'cs-arch-node ' + (n.tone ?? 'main')}>
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="6"/>
+            <text x={b.x + b.w / 2} y={b.y + (n.sub ? 22 : b.h / 2 + 5)} textAnchor="middle" className="cs-arch-title">{text(n.title)}</text>
+            {n.sub && <text x={b.x + b.w / 2} y={b.y + 40} textAnchor="middle" className="cs-arch-sub">{t(n.sub)}</text>}
+          </g>;
+        })}
+      </svg>
+    </div>
+    {caption && <figcaption>{t(caption)}</figcaption>}
+  </figure>;
+}

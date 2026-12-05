@@ -1,5 +1,5 @@
 import results from '../model/performance.json';
-import { Arrow, Bullets, CaseStudy, Choices, Decisions, Diagram, Flow, Metrics, Prose, Section, useT, type L } from '@/widgets/case-study/ui/CaseStudy';
+import { ArchDiagram, Arrow, Bullets, CaseStudy, Choices, Decisions, Flow, Metrics, Prose, Section, useT, type L } from '@/widgets/case-study/ui/CaseStudy';
 
 /** `codex` is kept so old links still work; it now renders the overview. */
 export type FieldworkSection = 'overview' | 'performance' | 'codex';
@@ -44,31 +44,67 @@ export function FieldworkPage({ section }: { section: FieldworkSection }) {
     tabs={tabs}
   >
     {!performance ? <>
-      <Section title={{ ko: '업무 흐름', en: 'Workflow', ja: '業務フロー' }}>
-        <Flow steps={[
-          { ko: 'Excel로 수용가 등록, 중복과 삭제 대상 미리보기', en: 'Import sites from Excel with duplicate and deletion previews', ja: 'Excelで需要家を登録し、重複と削除対象をプレビュー' },
-          { ko: '주소를 좌표로 변환해 지도에서 대상 찾기', en: 'Geocode addresses and find sites on the map', ja: '住所を座標に変換し、地図で対象を探す' },
-          { ko: 'START·END 검침과 사진 기록', en: 'Record START and END readings with photos', ja: 'START・ENDの検針と写真を記録' },
-          { ko: '이력 확인과 정산', en: 'Review history and settle', ja: '履歴の確認と精算' },
-          { ko: 'Excel과 HWPX 검침카드로 출력', en: 'Export to Excel and HWPX reading cards', ja: 'ExcelとHWPXの検針カードに出力' },
-        ]}/>
-      </Section>
-
       <Section title={{ ko: '시스템 구성', en: 'Architecture', ja: 'システム構成' }}>
-        <Diagram
-          path={[
-            { name: 'React / Vite', role: { ko: '현장 입력 · 관리자 화면', en: 'Field and admin UI', ja: '現場入力・管理画面' } },
-            { name: 'Cloudflare Workers', role: { ko: '정적 자산 · API 프록시', en: 'Assets · API proxy', ja: '静的アセット・APIプロキシ' } },
-            { name: 'Spring Boot / EC2', role: { ko: '인증 · 업무 API · 문서 생성', en: 'Auth · domain APIs · documents', ja: '認証・業務API・文書生成' } },
+        <ArchDiagram width={790} height={290} label={{ ko: '수도관리자 시스템 구성도', en: 'Water Operations Manager architecture', ja: '水道現場業務管理システムの構成図' }}
+          nodes={[
+            { id: 'admin', x: 20, y: 30, w: 170, title: { ko: '관리자', en: 'Administrator', ja: '管理者' }, sub: { ko: '사무실 PC', en: 'Office PC', ja: '事務所のPC' }, tone: 'soft' },
+            { id: 'phone', x: 20, y: 120, w: 170, title: { ko: '현장 작업자', en: 'Field worker', ja: '現場作業者' }, sub: { ko: '휴대폰 · PWA', en: 'Phone · PWA', ja: 'スマホ・PWA' }, tone: 'soft' },
+            { id: 'local', x: 20, y: 210, w: 170, title: { ko: '기기 임시 저장', en: 'On-device queue', ja: '端末内の一時保存' }, sub: { ko: '연결이 끊기면 보관 후 전송', en: 'held while offline', ja: '切断中は保管して後で送信' }, tone: 'soft' },
+            { id: 'workers', x: 220, y: 120, w: 150, title: 'Cloudflare Workers', sub: { ko: '정적 자산 · /api 프록시', en: 'Assets · /api proxy', ja: '静的アセット・/apiプロキシ' } },
+            { id: 'api', x: 410, y: 40, w: 180, title: 'Spring Boot API', sub: { ko: '세션·CSRF · 업무 · 정산', en: 'Auth · domain · settlement', ja: 'セッション・CSRF・業務・精算' } },
+            { id: 'db', x: 410, y: 120, w: 180, title: 'PostgreSQL 17', sub: { ko: '업무 데이터 · 작업 상태', en: 'Records · job state', ja: '業務データ・ジョブ状態' }, tone: 'store' },
+            { id: 'job', x: 410, y: 200, w: 180, title: { ko: '문서 생성 작업', en: 'Document worker', ja: '文書生成ジョブ' }, sub: { ko: 'HWPX · ZIP 백그라운드', en: 'HWPX · ZIP in background', ja: 'HWPX・ZIPをバックグラウンドで' } },
+            { id: 'naver', x: 645, y: 30, w: 135, title: 'NAVER', sub: { ko: '지도 · 좌표 변환', en: 'Maps · geocoding', ja: '地図・座標変換' }, tone: 'ext' },
+            { id: 'r2', x: 645, y: 120, w: 135, title: 'Cloudflare R2', sub: { ko: '비공개 · 사진, HWPX', en: 'Private · photos, HWPX', ja: '非公開・写真、HWPX' }, tone: 'store' },
           ]}
-          stores={[
-            { ko: 'PostgreSQL 17 · 업무 데이터', en: 'PostgreSQL 17 · business records', ja: 'PostgreSQL 17・業務データ' },
-            { ko: 'Cloudflare R2 · 사진, HWPX, ZIP', en: 'Cloudflare R2 · photos, HWPX, ZIP', ja: 'Cloudflare R2・写真、HWPX、ZIP' },
-            { ko: 'NAVER · 지도와 좌표 변환', en: 'NAVER · maps and geocoding', ja: 'NAVER・地図と座標変換' },
+          edges={[
+            { from: 'admin', to: 'workers' },
+            { from: 'phone', to: 'workers' },
+            { from: 'phone', to: 'local', label: { ko: '연결 끊김 시', en: 'when offline', ja: '切断時' }, dashed: true },
+            { from: 'workers', to: 'api', label: { ko: '/api', en: '/api', ja: '/api' }, labelAt: 0.45 },
+            { from: 'api', to: 'db' },
+            { from: 'job', to: 'db' },
+            { from: 'api', to: 'naver', label: { ko: '좌표 변환', en: 'geocode', ja: '座標変換' } },
+            { from: 'api', to: 'r2', label: { ko: '사진', en: 'photos', ja: '写真' }, labelAt: 0.55 },
+            { from: 'job', to: 'r2', label: { ko: '생성물 보관', en: 'stores output', ja: '生成物を保管' }, labelAt: 0.4 },
           ]}
-          caption={{ ko: 'GitHub Actions에서 빌드한 JAR를 EC2에 배포합니다.', en: 'GitHub Actions builds the JAR that is deployed to EC2.', ja: 'GitHub ActionsでビルドしたJARをEC2にデプロイします。' }}
+          groups={[{ x: 395, y: 15, w: 210, h: 260, label: { ko: 'AWS EC2 · Docker Compose', en: 'AWS EC2 · Docker Compose', ja: 'AWS EC2・Docker Compose' } }]}
+          caption={{ ko: '사진과 문서는 공개 주소 없이, 서버에서 권한을 확인한 뒤에만 내려줍니다. 지역마다 같은 구성을 따로 배포합니다.', en: 'Photos and documents have no public URLs; the server checks permissions before serving them. Each region runs its own copy of this setup.', ja: '写真と文書には公開URLがなく、サーバーで権限を確認した後にだけ返します。地域ごとに同じ構成を別々にデプロイしています。' }}
         />
-        <Prose>{{ ko: '백엔드는 기능별 패키지로 나눈 단일 Spring Boot 애플리케이션입니다. 업무 데이터는 PostgreSQL에, 사진과 생성 문서는 비공개 R2에 둡니다.', en: 'The backend is a single Spring Boot application organized by feature. Business data lives in PostgreSQL; photos and generated documents live in a private R2 bucket.', ja: 'バックエンドは機能別パッケージで構成した単一のSpring Bootアプリケーションです。業務データはPostgreSQLに、写真と生成文書は非公開のR2に置いています。' }}</Prose>
+        <ArchDiagram width={760} height={200} label={{ ko: '수도관리자 백엔드 패키지 구조', en: 'Backend package structure', ja: 'バックエンドのパッケージ構造' }}
+          nodes={[
+            { id: 'auth', x: 30, y: 40, w: 130, title: 'auth', sub: { ko: '세션 · CSRF', en: 'Session · CSRF', ja: 'セッション・CSRF' } },
+            { id: 'user', x: 175, y: 40, w: 130, title: 'user', sub: { ko: '계정 · 역할', en: 'Accounts · roles', ja: 'アカウント・ロール' } },
+            { id: 'worksite', x: 320, y: 40, w: 130, title: 'worksite', sub: { ko: '수용가 · 지도 조회', en: 'Sites · map queries', ja: '需要家・地図照会' } },
+            { id: 'excel', x: 465, y: 40, w: 130, title: 'excel', sub: { ko: 'Excel 등록 · 보완', en: 'Excel import', ja: 'Excel登録・補完' } },
+            { id: 'geocoding', x: 610, y: 40, w: 130, title: 'geocoding', sub: { ko: '주소→좌표 배치', en: 'Geocoding batches', ja: '住所→座標バッチ' } },
+            { id: 'inspection', x: 30, y: 115, w: 130, title: 'inspection', sub: { ko: 'START/END 검침', en: 'START/END readings', ja: 'START/END検針' } },
+            { id: 'photo', x: 175, y: 115, w: 130, title: 'photo', sub: { ko: '사진 · 삭제 대기열', en: 'Photos · delete queue', ja: '写真・削除キュー' } },
+            { id: 'settlement', x: 320, y: 115, w: 130, title: 'settlement', sub: { ko: '정산 · 확정 잠금', en: 'Settlement · locking', ja: '精算・確定ロック' } },
+            { id: 'document', x: 465, y: 115, w: 130, title: 'document', sub: { ko: 'HWPX · ZIP 생성', en: 'HWPX · ZIP output', ja: 'HWPX・ZIP生成' } },
+            { id: 'global', x: 610, y: 115, w: 130, title: 'global', sub: { ko: '공통 설정 · 오류', en: 'Config · errors', ja: '共通設定・エラー' } },
+          ]}
+          edges={[
+          ]}
+          groups={[{ x: 15, y: 12, w: 730, h: 180, label: { ko: 'Spring Boot 단일 애플리케이션 · 기능별 패키지', en: 'One Spring Boot application · packages by feature', ja: '単一のSpring Bootアプリケーション・機能別パッケージ' } }]}
+          caption={{ ko: '서비스를 나누지 않고 패키지로 경계를 나눴습니다. 검침과 정산처럼 함께 바뀌어야 하는 데이터를 한 트랜잭션으로 다루고, 권한은 한곳에서 검사합니다.', en: 'Boundaries are packages, not separate services, so data that must change together, like readings and settlements, stays in one transaction and permissions are checked in one place.', ja: 'サービスを分けず、パッケージで境界を分けました。検針と精算のように一緒に変わるべきデータを一つのトランザクションで扱い、権限は一か所で検証します。' }}
+        />
+        <ArchDiagram width={760} height={130} label={{ ko: '수도관리자 배포 흐름', en: 'Deployment pipeline', ja: 'デプロイの流れ' }}
+          nodes={[
+            { id: 'merge', x: 10, y: 40, w: 128, title: { ko: 'master 병합', en: 'Merge to master', ja: 'masterへマージ' }, sub: { ko: '작업 → develop → master', en: 'via develop', ja: '作業 → develop → master' }, tone: 'soft' },
+            { id: 'gha', x: 160, y: 40, w: 128, title: 'GitHub Actions', sub: { ko: '테스트 · JAR 빌드', en: 'Tests · JAR build', ja: 'テスト・JARビルド' } },
+            { id: 's3', x: 310, y: 40, w: 128, title: { ko: '비공개 S3', en: 'Private S3', ja: '非公開S3' }, sub: { ko: '버전별 번들 · 체크섬', en: 'checksummed bundle', ja: 'チェックサム付き' }, tone: 'store' },
+            { id: 'ssm', x: 460, y: 40, w: 128, title: 'AWS SSM', sub: { ko: 'OIDC 임시 권한', en: 'OIDC short-lived role', ja: 'OIDCの一時権限' }, tone: 'ext' },
+            { id: 'ec2', x: 610, y: 40, w: 140, title: 'EC2', sub: { ko: '백업 → 교체 → 상태 확인', en: 'Backup → swap → health', ja: 'バックアップ→交換→確認' } },
+          ]}
+          edges={[
+            { from: 'merge', to: 'gha' },
+            { from: 'gha', to: 's3' },
+            { from: 's3', to: 'ssm' },
+            { from: 'ssm', to: 'ec2' },
+          ]}
+          caption={{ ko: '상태 확인에 실패하면 이전 JAR로 되돌립니다. 서버 SSH 키나 오래 쓰는 AWS 키는 두지 않습니다.', en: 'If the health check fails, the previous JAR is restored. No server SSH key or long-lived AWS key is kept.', ja: 'ヘルスチェックに失敗すると前のJARに戻します。サーバーのSSH鍵や長期のAWS鍵は置きません。' }}
+        />
       </Section>
 
       <Section title={{ ko: '왜 이렇게 선택했나', en: 'Why these choices', ja: 'なぜこの選択をしたか' }}>
@@ -179,6 +215,24 @@ export function FieldworkPage({ section }: { section: FieldworkSection }) {
           { ko: '변경: 최소 범위로 수정', en: 'Change: keep the fix minimal', ja: '変更：最小限の範囲で修正' },
           { ko: '검증: 전체 회귀 테스트와 같은 조건 재측정', en: 'Verify: full regression suite and the same benchmark again', ja: '検証：全回帰テストと同条件での再測定' },
           { ko: '검토: PR로 남기고 직접 리뷰 후 병합', en: 'Review: leave a PR, review it myself, then merge', ja: 'レビュー：PRに残し、自分でレビューしてからマージ' },
+        ]}/>
+      </Section>
+
+      <Section title={{ ko: '알고 있는 한계', en: 'Known limits', ja: '把握している限界' }}>
+        <Bullets items={[
+          { ko: 'DB를 EC2에서 직접 운영하므로 백업, 복구, 패치를 직접 책임집니다.', en: 'The database runs on EC2 itself, so backups, recovery and patching are my responsibility.', ja: 'DBをEC2で直接運用しているため、バックアップ・復旧・パッチ適用は自分の責任です。' },
+          { ko: '배포는 JAR를 교체하는 방식이라 무중단 배포와 DB 롤백은 포함하지 않습니다.', en: 'Deploys swap the JAR, so they are not zero-downtime and do not roll back the database.', ja: 'デプロイはJARを入れ替える方式なので、無停止デプロイとDBのロールバックは含みません。' },
+          { ko: '지역마다 같은 구성을 따로 배포하는 방식이라, 지역이 늘수록 배포와 설정 관리가 함께 늘어납니다.', en: 'Each region gets its own deployment, so deploys and configuration grow with the number of regions.', ja: '地域ごとに同じ構成を別々にデプロイする方式のため、地域が増えるほどデプロイと設定の管理も増えます。' },
+        ]}/>
+      </Section>
+
+      <Section title={{ ko: '업무 흐름', en: 'Workflow', ja: '業務フロー' }}>
+        <Flow steps={[
+          { ko: 'Excel로 수용가 등록, 중복과 삭제 대상 미리보기', en: 'Import sites from Excel with duplicate and deletion previews', ja: 'Excelで需要家を登録し、重複と削除対象をプレビュー' },
+          { ko: '주소를 좌표로 변환해 지도에서 대상 찾기', en: 'Geocode addresses and find sites on the map', ja: '住所を座標に変換し、地図で対象を探す' },
+          { ko: 'START·END 검침과 사진 기록', en: 'Record START and END readings with photos', ja: 'START・ENDの検針と写真を記録' },
+          { ko: '이력 확인과 정산', en: 'Review history and settle', ja: '履歴の確認と精算' },
+          { ko: 'Excel과 HWPX 검침카드로 출력', en: 'Export to Excel and HWPX reading cards', ja: 'ExcelとHWPXの検針カードに出力' },
         ]}/>
       </Section>
 
