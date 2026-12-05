@@ -91,3 +91,21 @@
 .cs-cost b { color: var(--ink); font-weight: 600; margin-right: 6px; }
 @media (max-width: 640px) { .cs-choices > div { grid-template-columns: 1fr; gap: 8px; } }
 .cs-prose + .cs-choices { margin-top: 20px; }
+
+.cs-arch { margin: 8px 0 20px; padding: 20px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.cs-arch-scroll { overflow-x: auto; }
+.cs-arch svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.cs-arch-node rect { fill: var(--paper); stroke: var(--rule); stroke-width: 1.2; }
+.cs-arch-node.main rect { stroke: var(--marker); }
+.cs-arch-node.store rect { stroke: var(--muted); stroke-dasharray: 0; }
+.cs-arch-node.ext rect { stroke: var(--rule); stroke-dasharray: 4 3; }
+.cs-arch-node.soft rect { fill: var(--panel); }
+.cs-arch-title { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.cs-arch-sub { fill: var(--muted); font-size: 11px; }
+.cs-arch-edge line { stroke: var(--muted); stroke-width: 1.3; }
+.cs-arch-edge.dashed line { stroke-dasharray: 5 4; }
+.cs-arch-head { fill: var(--muted); }
+.cs-arch-label { fill: var(--muted); font-size: 10.5px; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.cs-arch-group rect { fill: none; stroke: var(--rule); stroke-dasharray: 6 4; }
+.cs-arch-group text { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.cs-arch figcaption { margin-top: 12px; font-size: .8rem; color: var(--muted); }
