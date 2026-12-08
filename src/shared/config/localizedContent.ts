@@ -14,7 +14,7 @@ const englishExperience: Record<string, Pick<Experience, 'name' | 'period' | 'ro
     name: 'Connectwave · Danawa Division, Back-office Development Team',
     period: 'Aug 2022 – Mar 2026',
     role: 'Back-office Development · Unified Admin Platform TF',
-    desc: 'Maintained core business logic for managing catalogs and products, in Java/Spring and PHP, in an environment of about 1 billion products and 30,000–100,000 product links a day. Built and improved management APIs, database tables and PHP/Cron batch jobs for operations requests.\n\nFrom Jan 2025 to Jan 2026, in a four-person team, developed the frontend structure, member, permission and category screens, and shared components of a Next.js-based unified Enuri–Danawa admin platform. Also worked on GitLab CI/CD, Harbor and ArgoCD delivery and a blue-green deployment setup.',
+    desc: 'Maintained core catalog and product management logic in Java/Spring and PHP for the Danawa back office, which handles about 1 billion products and 30,000–100,000 product links a day. On my own, I traced and eliminated roughly 100 consistency errors a day between Elasticsearch and Altibase (100% contribution), and automated merchant spreadsheet reconciliation that developers had run by hand five or six times a week (about 60% contribution).\n\nFrom Jan 2025 to Jan 2026, in a four-person team, I led the frontend of the unified Enuri–Danawa admin platform from its foundations to launch (70–80% contribution): Feature-Sliced Design structure, core domain screens, shared components, Storybook for working with planners and operators, and GitLab CI/CD into Kubernetes. A blue-green setup also removed the 5–10 second outage on every deploy.',
   },
 };
 const japaneseExperience: Record<string, Pick<Experience, 'name' | 'period' | 'role' | 'desc'>> = {
@@ -28,7 +28,7 @@ const japaneseExperience: Record<string, Pick<Experience, 'name' | 'period' | 'r
     name: 'Connectwave · Danawa事業部 バックオフィス開発チーム',
     period: '2022年8月 – 2026年3月',
     role: 'バックオフィス開発・統合管理プラットフォーム開発',
-    desc: '韓国の価格比較サービス「Danawa」のバックオフィスで、カタログや商品を管理する中核ビジネスロジックの保守をJava/SpringとPHPで担当しました。全商品約10億件、1日3万〜10万件の商品リンクを処理する環境です。運用部門の要望に合わせて、管理API、DBテーブル、PHP・Cronバッチを開発・改善しました。\n\n2025年1月〜2026年1月は4名のチームで、Next.jsベースのEnuri・Danawa統合管理プラットフォームのフロントエンド構成、会員・権限・カテゴリ画面、共通コンポーネントを開発しました。GitLab CI/CD・Harbor・ArgoCDのデプロイ連携とBlue-Greenデプロイの構成にも携わりました。',
+    desc: '韓国の価格比較サービス「Danawa」のバックオフィスで、全商品約10億件、1日3万〜10万件の商品リンクを処理する環境のもと、カタログや商品を管理する中核ロジックの保守をJava/SpringとPHPで担当しました。ElasticsearchとAltibaseの間で1日100件前後発生していた整合性エラーを、原因の追跡から一人で行って解消し（貢献度100%）、開発者が週5〜6回手作業で行っていた出店事業者Excelの照合を、管理者が自分で処理できるよう自動化しました（貢献度約60%）。\n\n2025年1月〜2026年1月は4名のチームで、Enuri・Danawa統合管理プラットフォームのフロントエンドを土台の設計からリリースまで主導しました（貢献度70〜80%）。FSDによる構成、中核ドメインの画面、共通コンポーネント、Storybookを使った企画・運用担当者とのやり取り、GitLab CI/CDによるKubernetesへのデプロイ連携を担当し、Blue-Greenデプロイでデプロイのたびに起きていた5〜10秒の画面停止もなくしました。',
   },
 };
 export const getExperiences = (language: Language) => language === 'ja'
