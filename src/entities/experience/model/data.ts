@@ -15,7 +15,7 @@ export const experiences: Experience[] = [
     name: '커넥트웨이브 · 다나와사업부 백오피스개발팀',
     period: '2022.08 – 2026.03',
     role: '백오피스 개발 · 통합 관리자 플랫폼 TF',
-    desc: 'Java/Spring과 PHP로 카탈로그·상품 등을 관리하는 핵심 비즈니스 로직을 유지보수했습니다. 전체 상품 약 10억 건, 하루 3만~10만 건의 상품 링크를 처리하는 환경입니다. 운영 요청에 맞춰 관리 API와 DB 테이블, PHP·Cron 배치를 개발하고 개선했습니다.\n\n2025.01부터 2026.01까지는 4인 TF에서 Next.js 기반 에누리·다나와 통합 관리자 플랫폼의 프론트엔드 구조와 회원·권한·카테고리 화면, 공통 컴포넌트를 개발했습니다. GitLab CI/CD·Harbor·ArgoCD 배포 연동과 Blue-Green 배포 구성에도 참여했습니다.',
+    desc: '전체 상품 약 10억 건, 하루 3만~10만 건의 상품 링크를 처리하는 다나와 백오피스에서 Java/Spring과 PHP로 카탈로그·상품 관리 핵심 로직을 유지보수했습니다. Elasticsearch와 Altibase 사이에서 하루 100건 안팎 쌓이던 정합성 오류를 혼자 원인부터 추적해 없앴고(기여도 100%), 개발자가 주 5~6회 손으로 돌리던 입점업체 Excel 대조를 관리자가 직접 처리하도록 자동화했습니다(기여도 약 60%).\n\n2025.01부터 2026.01까지는 4인 TF에서 에누리·다나와 통합 관리자 플랫폼의 프론트엔드를 토대 설계부터 출시까지 이끌었습니다(기여도 70~80%). FSD 구조, 핵심 도메인 화면, 공통 컴포넌트, Storybook을 통한 기획자·운영자 소통, GitLab CI/CD·Kubernetes 배포 연결을 맡았고, Blue-Green 배포로 배포 때마다 생기던 5~10초 화면 중단을 없앴습니다.',
     tags: ['Java / Spring', 'Altibase (Oracle 쿼리 기반)', 'Elasticsearch', 'RabbitMQ', 'PHP / Cron', 'Next.js', 'GraphQL', 'GitLab CI/CD'],
   },
 ];

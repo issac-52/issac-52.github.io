@@ -28,7 +28,9 @@ export function DetailModal() {
         <Eyebrow>ENGINEERING WORK · {work.company}</Eyebrow>
         <h2 className="detail-title mb-5 pr-16">{work.title}</h2>
         <div className="case-section"><h3>{ja ? '背景・課題' : en ? 'Context' : '배경과 문제'}</h3><p>{work.context}</p></div>
-        <div className="case-section"><h3>{ja ? '担当したこと' : en ? 'My contribution' : '담당한 일'}</h3><ul>{work.actions.map(action => <li key={action}>{action}</li>)}</ul></div>
+        {work.role && <div className="case-section"><h3>{ja ? '役割・貢献度' : en ? 'My role' : '내 역할과 기여도'}</h3><p>{work.role}</p></div>}
+        <div className="case-section"><h3>{ja ? '担当したこと' : en ? 'What I did' : '담당한 일'}</h3><ul>{work.actions.map(action => <li key={action}>{action}</li>)}</ul></div>
+        {work.decision && <div className="case-section"><h3>{ja ? '判断と検証' : en ? 'Decisions & verification' : '판단과 검증'}</h3><p>{work.decision}</p></div>}
         <div className="case-section"><h3>{ja ? '成果' : en ? 'Outcome' : '결과'}</h3><p>{work.result}</p></div>
         <div className="flex flex-wrap gap-1.5">{work.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}</div>
       </> : item && <>
