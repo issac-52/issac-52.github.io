@@ -31,6 +31,7 @@ export function MeterAdminPage() {
         { ko: '협력 업체 담당자가 직원들이 정식으로 쓸 수 있게 해 달라고 요청', en: 'The partner company asked to make it an official tool for its staff', ja: '協力会社の担当者から、社員が正式に使えるようにしてほしいと依頼' },
         { ko: '사진 저장소(Cloudflare R2) 등 처음에 만들지 않았던 부분을 다시 설계', en: 'Redesigned what I had left out at first, starting with photo storage on Cloudflare R2', ja: '写真ストレージ（Cloudflare R2）など、最初に作らなかった部分を改めて設計' },
         { ko: '협력 업체 공식 도구로 채택, 이후 정산과 HWPX 출력을 더한 수도관리자로 확장', en: 'Adopted as the partner company’s official tool, later extended into the Water Operations Manager with settlement and HWPX export', ja: '協力会社の公式ツールとして採用され、その後、精算とHWPX出力を加えた水道現場業務管理システムへ拡張' },
+        { ko: '2026년 5월부터 지금까지 업체 운영 담당자와 계속 소통하며 요청 반영, 오류 수정 등 유지보수와 관리 담당', en: 'From May 2026 to now, maintaining and managing it in ongoing contact with the company’s operations lead: shipping requests and fixing issues', ja: '2026年5月から現在まで、会社の運用担当者と継続的にやり取りしながら、要望の反映や不具合修正などの保守・管理を担当' },
       ]}/>
       <Prose>{{ ko: '처음부터 모든 기능을 만들지 않고, 실제 사용자가 생길 때 필요한 만큼 다시 설계한 것이 빠른 출시와 채택으로 이어졌습니다.', en: 'Not building everything up front, and redesigning only as much as real users needed, is what let it ship fast and get adopted.', ja: '最初からすべての機能を作らず、実際の利用者が現れたときに必要な分だけ設計し直したことが、素早いリリースと採用につながりました。' }}</Prose>
     </Section>

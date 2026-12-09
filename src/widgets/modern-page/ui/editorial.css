@@ -90,6 +90,25 @@
 .hp-thumb.weekly-blog { background: #483f39; }
 .hp-thumb.weekly-blog span { background: #efe8da; color: #272521; font: italic 1.05rem/1 Georgia, serif; padding: .3em .45em .5em; transform: rotate(-6deg); }
 
+/* Hero key results */
+.hp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.hp-stats li { display: flex; flex-direction: column; gap: 4px; }
+.hp-stats strong { font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hp-stats span { font-size: .78rem; line-height: 1.5; color: var(--muted); }
+
+/* Collapsed engineering notes */
+.hp-more { margin-top: 10px; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.hp-more:hover { color: var(--marker); }
+
+/* Working with AI */
+.hp-lead { color: var(--muted); font-size: .94rem; margin: -8px 0 20px; }
+.hp-ai { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.hp-ai > li { padding: 20px; border: 1px solid var(--rule); border-radius: 8px; }
+.hp-ai h3 { font-size: 1.02rem; font-weight: 700; }
+.hp-ai dl { margin-top: 12px; display: grid; gap: 10px; }
+.hp-ai dt { font-size: .75rem; font-weight: 700; color: var(--marker); letter-spacing: .02em; }
+.hp-ai dd { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
 /* Toolkit / education */
 .hp-skills > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .hp-skills > div:first-child { border-top: 1px solid var(--rule); }
@@ -119,6 +138,7 @@
   .hp-entry { margin-inline: 0; padding-inline: 0; }
   .hp-project .hp-thumb { max-width: 220px; }
   .hp-edu li { flex-direction: column; gap: 2px; }
+  .hp-stats, .hp-ai { grid-template-columns: 1fr; }
 }
 
 /* ---------- Detail modal ---------- */
