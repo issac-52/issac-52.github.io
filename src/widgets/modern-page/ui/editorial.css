@@ -87,12 +87,13 @@
 .hp-thumb.meter-admin img { height: 120%; top: 12%; transform: rotate(-10deg); box-shadow: 4px 6px 12px #0004; }
 .hp-thumb.field-work { background: #1c3449; }
 .hp-thumb.field-work img { height: 110%; top: -6%; }
-/* Hobby: two small cards, deliberately lighter than the project list */
-.hp-hobby { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; list-style: none; padding: 0; margin: 0; }
-.hp-hobby li { position: relative; }
-.hp-hobby h3 { font-size: 1rem; }
-.hp-hobby .hp-desc { font-size: .88rem; }
-.hp-hobby-thumb { background: #0b0d17; margin-bottom: 12px; }
+/* Hobby: two small cards, deliberately lighter than the project list (smaller thumbnail, smaller text) */
+.hp-hobby { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.hp-hobby li { position: relative; display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; align-content: start; }
+.hp-hobby li > :not(.hp-hobby-thumb) { grid-column: 2; }
+.hp-hobby h3 { font-size: .98rem; }
+.hp-hobby .hp-desc { font-size: .86rem; }
+.hp-hobby-thumb { grid-row: 1 / span 4; width: 96px; background: #0b0d17; margin-top: 4px; }
 .hp-hobby-thumb img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 .hp-thumb.weekly-blog { background: #483f39; }
 .hp-thumb.weekly-blog span { background: #efe8da; color: #272521; font: italic 1.05rem/1 Georgia, serif; padding: .3em .45em .5em; transform: rotate(-6deg); }
