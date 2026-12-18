@@ -93,26 +93,6 @@ export const aiPractices: AiPractice[] = [
       ja: '出典の自動チェックを通過した記事だけを公開し、再送の重複を防止',
     },
   },
-  {
-    id: 'smith-and-hold',
-    title: { ko: 'SMITH & HOLD · 강화 디펜스 게임', en: 'SMITH & HOLD · Forge Defense game', ja: 'SMITH & HOLD · 強化ディフェンスゲーム' },
-    context: { ko: '2026.12 · 취미로 만든 플레이 가능한 데모 · Claude', en: 'Dec 2026 · playable hobby demo · Claude', ja: '2026年12月・趣味で作ったプレイ可能なデモ・Claude' },
-    delegated: {
-      ko: '엔진과 화면 구현, 밸런스 시뮬레이터, PixelLab으로 도트 그림을 뽑아 잘라 넣는 작업, 배포까지 Claude에 맡김',
-      en: 'Engine and UI code, the balance simulators, generating and slicing pixel art with PixelLab, and deployment, all handed to Claude',
-      ja: 'エンジンと画面の実装、バランスシミュレーター、PixelLabでのドット絵生成と切り出し、デプロイまでClaudeに任せる',
-    },
-    decided: {
-      ko: '게임 규칙과 "위험을 안고 올릴수록 강해져야 한다"는 밸런스 원칙, 무기 진화 계열을 직접 정함. 직접 플레이해 보고 템포가 빠르다고 판단해 일시 정지 추가, 파괴 확률 축소, 소환권 축소로 방향을 바꿈',
-      en: 'Set the game rules, the balance principle that taking more risk must make you stronger, and the weapon evolution lines. After playing it myself and finding the tempo too fast, redirected to add pause, lower break odds and fewer summons',
-      ja: 'ゲームのルール、「リスクを取って上げるほど強くなるべき」というバランスの原則、武器の進化系統を自分で決定。自分でプレイしてテンポが速すぎると判断し、一時停止の追加、破壊確率の引き下げ、召喚数の削減へ方向を変更',
-    },
-    verified: {
-      ko: '규칙은 테스트 29개로 고정하고, 밸런스를 바꿀 때마다 전략별·구성별로 1,000판씩 시뮬레이션해 클리어율을 기획서에 기록. 감으로 맞추지 않고 원칙이 수치로 지켜지는지 확인',
-      en: 'Rules are pinned by 29 tests; every balance change is re-simulated for 1,000 games per strategy and per unit composition, with clear rates recorded in the design doc, so the principle is checked by numbers, not by feel',
-      ja: 'ルールはテスト29件で固定し、バランスを変えるたびに戦略別・編成別に1,000回ずつシミュレーションしてクリア率を企画書に記録。感覚ではなく数値で原則が守られているかを確認',
-    },
-  },
 ];
 
 export const heroStats: { value: L3; label: L3 }[] = [
