@@ -2,7 +2,7 @@
 
 개인 포트폴리오 사이트입니다. https://issac-52.github.io
 
-경력과 개발 기록, 사이드 프로젝트 세 개(야장관리자, 수도관리자, Browinfo)의 상세 페이지를 한국어, 영어, 일본어로 제공합니다. React, TypeScript, Vite로 만들었습니다.
+경력과 개발 기록, 사이드 프로젝트 세 개(야장관리자, 수도관리자, Browinfo)의 상세 페이지와 취미 게임 하나(SMITH & HOLD, 데모로 연결)를 한국어, 영어, 일본어로 제공합니다. React, TypeScript, Vite로 만들었습니다.
 
 ## 실행
 

@@ -32,4 +32,13 @@ export const projects: Project[] = [
     repo: { owner: 'issac-52', name: 'weekly-blog' },
     caseStudyHref: '#/projects/weekly-blog',
   },
+  {
+    id: 'smith-and-hold',
+    name: 'SMITH & HOLD · 강화 디펜스',
+    period: '2026.12 · 플레이 가능한 데모',
+    role: '사이드 프로젝트 · 게임',
+    desc: '몬스터는 계속 쌓이고, 유닛을 강하게 만드는 방법은 깨질 수 있는 망치질뿐인 모바일 웹 게임입니다. 웹 서비스가 아니라 취미로 만든 게임이고, 코드와 도트 그림 대부분을 Claude에게 맡겼습니다. 저는 규칙과 밸런스 원칙을 정하고, 직접 플레이해 본 결과로 방향을 고쳤습니다. 규칙은 화면과 분리한 순수 TypeScript 엔진에 두어 테스트 29개로 고정했고, 밸런스는 같은 엔진으로 전략마다 1,000판씩 돌린 시뮬레이션 결과를 기획서에 남기며 조정했습니다.',
+    tags: ['Claude', 'TypeScript', 'React / Vite', 'Canvas', 'Vitest', 'PixelLab', 'Vercel'],
+    caseStudyHref: 'https://smith-and-hold.vercel.app',
+  },
 ];

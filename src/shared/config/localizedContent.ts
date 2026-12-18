@@ -54,6 +54,12 @@ const englishProjects = {
     role: 'Side project · Client work',
     desc: 'A field operations system connecting Excel imports, maps and geocoding, START/END readings, photos, settlement and HWPX exports for about 20,000 sites. It runs in production with about 30 people using it daily. Built with Codex; cut SQL calls for one list page from 62 to 4.',
   },
+  'smith-and-hold': {
+    name: 'SMITH & HOLD · Forge Defense',
+    period: 'Dec 2026 · Playable demo',
+    role: 'Side project · Game',
+    desc: 'A mobile web game where monsters keep piling up and the only way to strengthen a unit is a hammer strike that can break it. It is a hobby game, not a web service, and I handed most of the code and pixel art to Claude. I set the rules and the balance principles, and changed direction based on my own playtests. The rules live in a pure TypeScript engine separate from the UI and are pinned by 29 tests; balance was tuned by running 1,000 simulated games per strategy on the same engine and recording the results in the design doc.',
+  },
 };
 const japaneseProjects = {
   'meter-admin': {
@@ -67,6 +73,10 @@ const japaneseProjects = {
   'weekly-blog': {
     name: 'Browinfo · 週刊マガジン', period: '公開運用中・browinfo.com', role: '個人開発',
     desc: 'ChatGPTで書いた週刊記事の出典を自動で検査し、通過した記事をすぐに公開するマガジンです。browinfo.comで公開運用中で、すべての記事を承認していた流れを運用経験に合わせて自動公開に変え、再送時の重複防止と出典管理を実装しました。',
+  },
+  'smith-and-hold': {
+    name: 'SMITH & HOLD · 強化ディフェンス', period: '2026年12月・プレイ可能なデモ', role: '個人開発・ゲーム',
+    desc: 'モンスターが溜まり続け、ユニットを強くする手段は壊れるかもしれない鍛冶の一打だけ、というモバイルWebゲームです。Webサービスではなく趣味で作ったゲームで、コードとドット絵の大半をClaudeに任せました。私はルールとバランスの原則を決め、自分でプレイした結果をもとに方向を修正しました。ルールは画面から切り離した純粋なTypeScriptエンジンに置いてテスト29件で固定し、バランスは同じエンジンで戦略ごとに1,000回のシミュレーションを回し、結果を企画書に残しながら調整しました。',
   },
 };
 export const getProjects = (language: Language) => language === 'ja'

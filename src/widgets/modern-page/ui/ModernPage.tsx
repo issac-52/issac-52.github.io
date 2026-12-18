@@ -115,6 +115,7 @@ export function ModernPage() {
             <div className={'hp-thumb ' + p.id} aria-hidden="true">{p.id === 'meter-admin'
               ? <img src="/notebook/cover.svg" alt=""/>
               : p.id === 'weekly-blog' ? <span>Browinfo</span>
+              : p.id === 'smith-and-hold' ? <img src="/smith-and-hold.webp" alt=""/>
               : <img src="/water-study.webp" alt=""/>}</div>
             <div>
               <p className="hp-status">{p.period}</p>
