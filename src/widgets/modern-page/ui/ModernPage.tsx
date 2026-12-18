@@ -1,3 +1,4 @@
+import { hobbies } from '@/entities/hobby/model/data';
 import { useEffect, useState } from 'react';
 import { getWorks } from '@/entities/work/model/data';
 import { personalInfo } from '@/entities/person/model/personalInfo';
@@ -122,6 +123,18 @@ export function ModernPage() {
               <p className="hp-desc">{p.desc}</p>
               <p className="hp-stack">{p.tags.join(', ')}</p>
             </div>
+          </li>)}</ul>
+        </section>
+
+        <section id="hobby" className="hp-section" aria-labelledby="hobby-h">
+          <h2 id="hobby-h">{pick('취미', 'For fun', '趣味')}</h2>
+          <p className="hp-lead">{pick('취미로 작은 게임을 만듭니다. 업무와는 별개이고, AI에 구현을 맡기되 규칙과 검증은 직접 챙기는 방식을 여기서 연습합니다.', 'I make small games as a hobby. They are separate from my work; this is where I practise handing the implementation to AI while keeping the rules and the checks in my own hands.', '趣味で小さなゲームを作っています。業務とは別のもので、実装はAIに任せつつ、ルールと検証は自分で握るやり方をここで練習しています。')}</p>
+          <ul className="hp-hobby">{hobbies.map(h => <li key={h.id}>
+            <div className="hp-thumb hp-hobby-thumb" aria-hidden="true"><img src={h.thumb} alt=""/></div>
+            <p className="hp-status">{t(h.status)}</p>
+            <h3><a href={h.href} className="hp-cover-link" target="_blank" rel="noreferrer">{t(h.name)}<Arrow/></a></h3>
+            <p className="hp-desc">{t(h.desc)}</p>
+            <p className="hp-stack">{h.tags.join(', ')}</p>
           </li>)}</ul>
         </section>
 
