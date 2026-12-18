@@ -22,7 +22,7 @@ GitHub Pages에서 새로고침해도 열리도록 해시 경로를 씁니다.
 
 | 경로 | 내용 |
 | --- | --- |
-| `/` | 경력, 개발 기록, 프로젝트, 기술 |
+| `/` | 프로젝트, 경력과 개발 기록, AI로 일하는 방식, 취미, 기술 |
 | `#/projects/meter-admin` | 야장관리자 |
 | `#/projects/field-work` | 수도관리자 |
 | `#/projects/field-work/performance` | 수도관리자 목록 조회 성능 개선 기록 |
@@ -39,6 +39,8 @@ GitHub Pages에서 새로고침해도 열리도록 해시 경로를 씁니다.
 | 경력·프로젝트의 영어, 일본어 문구 | `src/shared/config/localizedContent.ts` |
 | 기술 스택 | `src/entities/person/model/personalInfo.ts` |
 | 홈 화면 문구, 학력 | `src/widgets/modern-page/ui/ModernPage.tsx` |
+| 프로젝트 썸네일 | `public/thumb-<프로젝트 id>.webp` (640×400) |
+| 프로젝트 카드의 AI 분담(맡긴 일·정한 일·검증) | `src/widgets/modern-page/model/aiPractice.ts` — 프로젝트와 id가 같으면 카드 안에, 아니면 "AI로 일하는 방식"에 나옵니다 |
 | 프로젝트 상세 | `src/pages/*/ui/*Page.tsx` |
 | 이메일, GitHub, LinkedIn | `src/shared/config/site.ts` |
 

@@ -37,18 +37,27 @@ export function ModernPage() {
   const pick = (ko: string, en: string, ja: string) => t({ ko, en, ja });
   const works = getWorks(language);
   const projectList = getProjects(language);
-  const intro = pick('변화하는 시대에서 개발자의 강점은 이제 설계 능력과 커뮤니케이션 능력이라고 생각합니다.', 'In a changing era, I believe a developer’s strengths now lie in design and communication.', '変化の激しい時代において、これからの開発者の強みは設計力とコミュニケーション力にあると考えています。');
+  const role = pick('현장의 문제를 제품으로 만들어 직접 운영하는 개발자', 'I turn problems from the field into products, and run them myself', '現場の課題をプロダクトにして、自分で運用まで担う開発者');
+  const intro = pick('Java/Spring과 React로 업무 시스템을 만듭니다. 구현은 AI 도구에 맡기되, 설계와 검증은 직접 합니다.', 'I build business systems with Java/Spring and React. I hand implementation to AI tools and keep the design and the verification in my own hands.', 'Java/SpringとReactで業務システムを作っています。実装はAIツールに任せつつ、設計と検証は自分で行います。');
+  const nav: { href: string; label: string }[] = [
+    { href: '#projects', label: pick('프로젝트', 'Projects', 'プロジェクト') },
+    { href: '#experience', label: pick('경력', 'Experience', '職歴') },
+    { href: '#ai', label: pick('AI', 'AI', 'AI') },
+    { href: '#hobby', label: pick('취미', 'For fun', '趣味') },
+    { href: '#toolkit', label: pick('기술', 'Toolkit', 'スキル') },
+  ];
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = pick('오이삭 | Java 중심 풀스택 개발자', 'Yisak Oh | Java-focused full-stack engineer', 'Yisak Oh | Java中心のフルスタックエンジニア');
-    document.querySelector('meta[name="description"]')?.setAttribute('content', intro);
+    document.title = pick('오이삭 | 현장의 문제를 제품으로 만드는 개발자', 'Yisak Oh | Turning field problems into products', 'Yisak Oh | 現場の課題をプロダクトにする開発者');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', role + '. ' + intro);
   }, [language]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <div className="hp" id="top">
     <a className="skip-link" href="#main">{pick('본문으로 바로가기', 'Skip to content', '本文へ')}</a>
     <header className="hp-bar">
       <a href="#top" className="hp-brand">issac-52.github.io</a>
+      <nav className="hp-nav" aria-label={pick('섹션', 'Sections', 'セクション')}>{nav.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
       <div className="hp-lang" role="group" aria-label={pick('언어', 'Language', '言語')}>{(['ko', 'en', 'ja'] as const).map(lang => <button key={lang} aria-pressed={language === lang} lang={lang} onClick={() => setLanguage(lang)}>{{ ko: '한국어', en: 'English', ja: '日本語' }[lang]}</button>)}</div>
     </header>
 
@@ -59,7 +68,7 @@ export function ModernPage() {
           <div>
             <p className="hp-hello">{pick('안녕하세요,', 'Hello, I’m', 'こんにちは、')}</p>
             <h1 id="name-h" className="hp-name">{pick('오이삭', 'Yisak Oh', 'Yisak Oh')}</h1>
-            <p className="hp-role">{pick('Java 중심 풀스택 개발자', 'Java-focused full-stack engineer', 'Java中心のフルスタックエンジニア')}</p>
+            <p className="hp-role">{role}</p>
             <p className="hp-tagline">{intro}</p>
             <ul className="hp-stats" aria-label={pick('주요 성과', 'Key results', '主な成果')}>{heroStats.map(stat => <li key={stat.value.ko}><strong>{t(stat.value)}</strong><span>{t(stat.label)}</span></li>)}</ul>
             <div className="hp-actions">
@@ -69,10 +78,31 @@ export function ModernPage() {
             </div>
           </div>
         </div>
-        <a className="hp-scroll" href="#experience"><span aria-hidden="true">↓</span> {pick('스크롤해서 보기', 'Scroll to explore', 'スクロールして見る')}</a>
+        <a className="hp-scroll" href="#projects"><span aria-hidden="true">↓</span> {pick('스크롤해서 보기', 'Scroll to explore', 'スクロールして見る')}</a>
       </section>
 
       <div className="hp-body">
+        <section id="projects" className="hp-section" aria-labelledby="projects-h">
+          <h2 id="projects-h">{pick('프로젝트', 'Projects', 'プロジェクト')}</h2>
+          <ul className="hp-list">{projectList.map(p => <li key={p.id} className="hp-entry hp-project">
+            <div className="hp-thumb hp-shot" aria-hidden="true"><img src={`/thumb-${p.id}.webp`} alt=""/></div>
+            <div>
+              <p className="hp-status">{p.period}</p>
+              <h3><a href={p.caseStudyHref} className="hp-cover-link" {...(p.caseStudyHref?.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{p.name}<Arrow/></a></h3>
+              <p className="hp-desc">{p.desc}</p>
+              <p className="hp-stack">{p.tags.join(', ')}</p>
+              {(() => {
+                const ai = aiPractices.find(item => item.id === p.id);
+                return ai && <dl className="hp-split" aria-label={pick('AI와 일을 나눈 방식', 'How the work was split with AI', 'AIとの分担')}>
+                  <div><dt>{pick('AI에 맡긴 일', 'Handed to AI', 'AIに任せたこと')}</dt><dd>{t(ai.delegated)}</dd></div>
+                  <div><dt>{pick('직접 정한 일', 'Decided by me', '自分で決めたこと')}</dt><dd>{t(ai.decided)}</dd></div>
+                  <div><dt>{pick('검증', 'How I checked', '検証')}</dt><dd>{t(ai.verified)}</dd></div>
+                </dl>;
+              })()}
+            </div>
+          </li>)}</ul>
+        </section>
+
         <section id="experience" className="hp-section" aria-labelledby="experience-h">
           <h2 id="experience-h">{pick('경력', 'Experience', '職歴')}</h2>
           <ol className="hp-list">{getExperiences(language).map(item => {
@@ -84,7 +114,13 @@ export function ModernPage() {
               <div>
                 <h3>{item.name}</h3>
                 <p className="hp-sub">{item.role}</p>
-                <p className="hp-desc">{item.desc}</p>
+                {(() => {
+                  const [lead, ...points] = item.desc.split('\n\n');
+                  return <>
+                    <p className="hp-desc">{lead}</p>
+                    {points.length > 0 && <ul className="hp-points">{points.map(point => <li key={point}>{point}</li>)}</ul>}
+                  </>;
+                })()}
                 <ul className="hp-notes" aria-label={pick('개발 기록', 'Engineering notes', '開発記録')}>{shown.map(work => <li key={work.id}>
                   <button onClick={() => open({ kind: 'work', id: work.id })}>{work.title}<Arrow/></button>
                 </li>)}</ul>
@@ -98,8 +134,8 @@ export function ModernPage() {
 
         <section id="ai" className="hp-section" aria-labelledby="ai-h">
           <h2 id="ai-h">{pick('AI로 일하는 방식', 'Working with AI', 'AIとの働き方')}</h2>
-          <p className="hp-lead">{pick('AI에 맡긴 일, 직접 정한 일, 결과를 확인한 방법을 나눠 적었습니다.', 'For each case: what I handed to AI, what I decided myself, and how I checked the result.', 'AIに任せたこと、自分で決めたこと、結果の確かめ方を分けて書きました。')}</p>
-          <ul className="hp-ai">{aiPractices.map(item => <li key={item.id}>
+          <p className="hp-lead">{pick('AI에 맡긴 일, 직접 정한 일, 결과를 확인한 방법을 나눠 적습니다. 사이드 프로젝트의 내용은 위 프로젝트 카드에 있고, 여기에는 회사 업무에서의 사례를 둡니다.', 'For each case I separate what I handed to AI, what I decided myself, and how I checked the result. The side projects carry theirs on the cards above; this is the case from my day job.', 'AIに任せたこと、自分で決めたこと、結果の確かめ方を分けて書いています。個人開発の分は上のプロジェクトカードにあり、ここには業務での事例を置いています。')}</p>
+          <ul className="hp-ai hp-ai-wide">{aiPractices.filter(item => !projectList.some(p => p.id === item.id)).map(item => <li key={item.id}>
             <h3>{t(item.title)}</h3>
             <p className="hp-status">{t(item.context)}</p>
             <dl>
@@ -107,22 +143,6 @@ export function ModernPage() {
               <div><dt>{pick('직접 정한 일', 'Decided by me', '自分で決めたこと')}</dt><dd>{t(item.decided)}</dd></div>
               <div><dt>{pick('검증', 'How I checked', '検証')}</dt><dd>{t(item.verified)}</dd></div>
             </dl>
-          </li>)}</ul>
-        </section>
-
-        <section id="projects" className="hp-section" aria-labelledby="projects-h">
-          <h2 id="projects-h">{pick('프로젝트', 'Projects', 'プロジェクト')}</h2>
-          <ul className="hp-list">{projectList.map(p => <li key={p.id} className="hp-entry hp-project">
-            <div className={'hp-thumb ' + p.id} aria-hidden="true">{p.id === 'meter-admin'
-              ? <img src="/notebook/cover.svg" alt=""/>
-              : p.id === 'weekly-blog' ? <span>Browinfo</span>
-              : <img src="/water-study.webp" alt=""/>}</div>
-            <div>
-              <p className="hp-status">{p.period}</p>
-              <h3><a href={p.caseStudyHref} className="hp-cover-link" {...(p.caseStudyHref?.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{p.name}<Arrow/></a></h3>
-              <p className="hp-desc">{p.desc}</p>
-              <p className="hp-stack">{p.tags.join(', ')}</p>
-            </div>
           </li>)}</ul>
         </section>
 
