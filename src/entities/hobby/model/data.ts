@@ -16,7 +16,7 @@ export interface Hobby {
 export const hobbies: Hobby[] = [
   {
     id: 'smith-and-hold',
-    name: { ko: 'SMITH & HOLD · 강화 디펜스', en: 'SMITH & HOLD · Forge Defense', ja: 'SMITH & HOLD · 強化ディフェンス' },
+    name: { ko: 'PICK & FORGE · 강화 디펜스', en: 'PICK & FORGE · Forge Defense', ja: 'PICK & FORGE · 強化ディフェンス' },
     status: { ko: '2026.12 · 플레이 가능한 데모', en: 'Dec 2026 · Playable demo', ja: '2026年12月・プレイ可能なデモ' },
     desc: {
       ko: '몬스터는 계속 쌓이고, 유닛을 강하게 만드는 방법은 깨질 수 있는 망치질뿐인 모바일 웹 게임. 규칙과 밸런스 원칙은 직접 정하고 구현은 Claude에 맡겼습니다. 규칙은 테스트 29개로 고정하고, 밸런스는 바꿀 때마다 전략별로 1,000판씩 시뮬레이션해 확인했습니다.',
